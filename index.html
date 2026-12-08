@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E1726">
+<title>Açık Artırma Düellosu</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
+<style>
+/* Layout: tek sütun, telefon odaklı. Açık artırma salonu havası: koyu lacivert zemin, iki takım için pirinç ve gök mavisi. */
+:root {
+  --bg: #0E1726;
+  --panel: #16223A;
+  --panel-2: #1D2C4A;
+  --line: #2C3E63;
+  --ink: #EEE9DC;
+  --muted: #9AA6BD;
+  --a: #E8B04A;
+  --b: #7FA8FF;
+  --bad: #F27B6B;
+  --on-team: #0E1726;
+  --display: "Alfa Slab One", Georgia, "Times New Roman", serif;
+  --body: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --cond: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.4 var(--body);
+  margin: 0;
+  padding-block: 20px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+.wrap { max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+.t0 { --tc: var(--a); }
+.t1 { --tc: var(--b); }
+
+.eyebrow { font: 700 .78rem/1.2 var(--cond); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+h1 { font: 400 2.5rem/1.05 var(--display); text-wrap: balance; }
+h2 { font: 400 1.7rem/1.1 var(--display); text-wrap: balance; }
+.lede { color: var(--muted); max-width: 36ch; }
+
+.btn {
+  min-height: 52px; padding: 10px 16px; border: 0; border-radius: 10px;
+  background: var(--tc, var(--a)); color: var(--on-team);
+  font-weight: 700; font-size: 1.05rem; letter-spacing: .01em;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.15;
+}
+.btn small { font: 600 .72rem/1.2 var(--cond); letter-spacing: .08em; text-transform: uppercase; opacity: .75; }
+.btn:disabled { background: var(--panel-2); color: var(--muted); cursor: not-allowed; }
+.btn.ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
+.btn.wide { width: 100%; }
+.btn.small { min-height: 42px; padding: 6px 14px; font-size: .92rem; flex-shrink: 0; }
+.confirm { background: var(--panel); border: 2px solid var(--bad); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+.confirm-btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.confirm .btn:not(.ghost) { background: var(--bad); }
+.link { background: none; border: 0; color: var(--muted); padding: 8px 0; font-weight: 600; text-align: left; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+/* Takım adları */
+.fields { display: flex; flex-direction: column; gap: 14px; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label { font: 700 .8rem/1 var(--cond); letter-spacing: .12em; text-transform: uppercase; color: var(--tc); }
+.field input {
+  width: 100%; min-height: 54px; padding: 10px 14px; border-radius: 10px;
+  background: var(--panel); border: 2px solid var(--line); border-left: 8px solid var(--tc);
+  color: var(--ink); font: 600 1.2rem/1.2 var(--body);
+}
+.field input::placeholder { color: #5E6D8C; }
+.rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.rules div { background: var(--panel); border-radius: 10px; padding: 10px; }
+.rules b { display: block; font: 400 1.5rem/1 var(--display); color: var(--a); }
+.rules span { font-size: .8rem; color: var(--muted); }
+
+/* Menü */
+.vs { display: flex; align-items: center; gap: 10px; font: 700 1.05rem/1.2 var(--body); flex-wrap: wrap; }
+.vs .tag { padding: 4px 10px; border-radius: 6px; background: var(--panel); border-left: 5px solid var(--tc); overflow-wrap: anywhere; }
+.vs i { font: 700 .8rem/1 var(--cond); letter-spacing: .14em; color: var(--muted); font-style: normal; }
+.cats { display: flex; flex-direction: column; gap: 10px; }
+.cat {
+  text-align: left; border: 1.5px solid var(--line); background: var(--panel); border-radius: 12px;
+  padding: 14px 16px; display: flex; flex-direction: column; gap: 10px;
+}
+.cat:active { background: var(--panel-2); }
+.cat h3 { font: 400 1.2rem/1.2 var(--display); text-wrap: balance; }
+.crit-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.crit-list span { font: 700 .78rem/1 var(--cond); letter-spacing: .1em; text-transform: uppercase; padding: 5px 8px; border-radius: 5px; background: var(--panel-2); color: var(--ink); }
+.cat .meta { font-size: .82rem; color: var(--muted); }
+
+/* Açık artırma */
+.bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.teams { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.team { background: var(--panel); border-radius: 12px; padding: 12px; border-top: 6px solid var(--tc); display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.team.on { background: var(--panel-2); box-shadow: 0 0 0 2px var(--tc); }
+.tname { font-weight: 700; overflow-wrap: anywhere; line-height: 1.15; }
+.money { font: 400 2rem/1 var(--display); color: var(--tc); font-variant-numeric: tabular-nums; }
+.count { font: 700 .78rem/1 var(--cond); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.won { margin-top: 6px; display: flex; flex-direction: column; gap: 4px; }
+.won li { display: flex; justify-content: space-between; gap: 6px; font-size: .8rem; line-height: 1.2; padding: 5px 6px; background: var(--bg); border-radius: 5px; min-width: 0; }
+.won li span { min-width: 0; overflow-wrap: anywhere; }
+.won li b { font-variant-numeric: tabular-nums; color: var(--tc); }
+.won li.slot { color: #54648A; border: 1px dashed var(--line); background: transparent; }
+
+.lot { background: var(--panel); border-radius: 14px; padding: 18px 16px; display: flex; flex-direction: column; gap: 14px; border: 1.5px solid var(--line); }
+.lot-name { font: 400 2rem/1.1 var(--display); text-wrap: balance; overflow-wrap: anywhere; }
+.lot-note { font-size: .85rem; color: var(--muted); }
+.bidline { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-top: 1.5px dashed var(--line); padding-top: 12px; }
+.amt { font: 400 3rem/1 var(--display); font-variant-numeric: tabular-nums; color: var(--tc, var(--ink)); }
+.who { text-align: right; font-weight: 600; overflow-wrap: anywhere; min-width: 0; }
+.who small { display: block; font: 700 .72rem/1.2 var(--cond); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+
+.act { background: var(--panel); border-radius: 14px; padding: 14px; border: 2px solid var(--tc); display: flex; flex-direction: column; gap: 12px; }
+.turn { font-size: 1.05rem; overflow-wrap: anywhere; }
+.turn b { color: var(--tc); }
+.raise { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.hint { font-size: .82rem; color: var(--muted); }
+
+.sold { background: var(--panel); border-radius: 14px; padding: 18px 16px; border: 2px solid var(--tc); display: flex; flex-direction: column; gap: 10px; }
+.sold h2 { color: var(--tc); letter-spacing: .02em; }
+.sold p { overflow-wrap: anywhere; }
+
+/* Sonuç */
+.score { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 10px; }
+.score > div { background: var(--panel); border-radius: 12px; padding: 12px; border-top: 6px solid var(--tc); display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.score span { font-weight: 700; overflow-wrap: anywhere; line-height: 1.15; }
+.score b { font: 400 2.4rem/1 var(--display); color: var(--tc); font-variant-numeric: tabular-nums; }
+.score .dash { background: none; border: 0; padding: 0; font: 400 1.4rem/1 var(--display); color: var(--muted); border-radius: 0; }
+.lineup { background: var(--panel); border-radius: 14px; padding: 14px 12px; border-left: 8px solid var(--tc); display: flex; flex-direction: column; gap: 6px; }
+.lineup h3 { font: 400 1.15rem/1.2 var(--display); color: var(--tc); overflow-wrap: anywhere; margin-bottom: 4px; }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, 3.9rem); gap: 6px; align-items: center; padding: 6px 0; border-top: 1px solid var(--line); }
+.row.head { border-top: 0; padding-top: 0; }
+.row.head span { font: 700 .66rem/1.1 var(--cond); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); text-align: center; overflow-wrap: anywhere; }
+.nm { font-size: .9rem; line-height: 1.15; overflow-wrap: anywhere; }
+.nm i { display: block; font-style: normal; font-size: .72rem; color: var(--muted); }
+.sc { text-align: center; font: 400 1.25rem/1 var(--display); color: #54648A; font-variant-numeric: tabular-nums; }
+.sc.on { color: var(--ink); }
+.row.total { border-top: 2px solid var(--line); }
+.row.total .sc.on { color: var(--tc); }
+.verdict { background: var(--panel); border-radius: 14px; padding: 20px 16px; border: 3px solid var(--tc); display: flex; flex-direction: column; gap: 8px; }
+.verdict h2 { color: var(--tc); }
+.crit-wins { display: flex; flex-direction: column; gap: 4px; font-size: .9rem; color: var(--muted); }
+.crit-wins b { color: var(--ink); }
+.actions { display: flex; flex-direction: column; gap: 10px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .pop { animation: pop .35s cubic-bezier(.2, 1.4, .4, 1); }
+  @keyframes pop { from { transform: scale(.94); opacity: .4; } to { transform: none; opacity: 1; } }
+}
+</style>
+
+</head>
+<body>
+<div class="wrap" id="app" lang="tr"></div>
+
+<script>
+const BUDGET = 20;
+const SLOTS = 5;
+
+const CATS = [
+  { id: "araba", name: "Dünyanın En İyi Arabaları", short: "Arabalar", crit: ["Konfor", "Hız", "Lüks"], items: [
+    ["Rolls-Royce Phantom", [10, 6, 10]], ["Bugatti Chiron", [5, 10, 9]], ["Mercedes S-Serisi", [9, 7, 9]],
+    ["Tesla Model S Plaid", [8, 9, 7]], ["Ferrari 488", [4, 9, 8]], ["Porsche 911 Turbo", [6, 9, 8]],
+    ["Range Rover", [9, 6, 9]], ["Toyota Corolla", [6, 4, 3]], ["Fiat Egea", [5, 3, 2]], ["Tofaş Şahin", [2, 2, 1]]
+  ]},
+  { id: "tatil", name: "Dünyanın En Güzel Tatil Yerleri", short: "Tatil Yerleri", crit: ["Manzara", "Eğlence", "Huzur"], items: [
+    ["Maldivler", [10, 5, 10]], ["Bali", [9, 8, 8]], ["Santorini", [10, 6, 8]], ["Paris", [7, 8, 5]],
+    ["Dubai", [7, 9, 4]], ["Antalya", [7, 8, 6]], ["Bodrum", [8, 9, 6]], ["Kapadokya", [10, 5, 8]],
+    ["Tokyo", [7, 9, 5]], ["İsviçre Alpleri", [10, 6, 9]]
+  ]},
+  { id: "guc", name: "En İyi Süper Güçler", short: "Süper Güçler", crit: ["Güç", "Kullanışlılık", "Savunma"], items: [
+    ["Uçmak", [6, 9, 5]], ["Görünmezlik", [5, 9, 8]], ["Zamanı durdurmak", [9, 10, 9]], ["Süper kuvvet", [8, 5, 7]],
+    ["Zihin okuma", [5, 9, 5]], ["Işınlanma", [6, 10, 8]], ["Ölümsüzlük", [7, 8, 10]], ["Ateş kontrolü", [8, 5, 6]],
+    ["Telekinezi", [8, 9, 8]], ["Hızlı iyileşme", [5, 7, 9]]
+  ]},
+  { id: "yemek", name: "Dünyanın En Lezzetli Yemekleri", short: "Yemekler", crit: ["Lezzet", "Doyuruculuk", "Sağlık"], items: [
+    ["İskender", [9, 9, 4]], ["Pizza", [9, 8, 3]], ["Suşi", [8, 5, 8]], ["Mantı", [8, 8, 6]],
+    ["Hamburger", [7, 8, 2]], ["Mercimek çorbası", [6, 6, 8]], ["Lahmacun", [8, 6, 5]], ["Döner", [8, 8, 4]],
+    ["Mevsim salatası", [4, 3, 10]], ["Baklava", [10, 3, 1]]
+  ]},
+  { id: "hayvan", name: "Hayvanlar Aleminin Şampiyonu", short: "Hayvanlar", crit: ["Güç", "Hız", "Zeka"], items: [
+    ["Aslan", [9, 7, 5]], ["Çita", [4, 10, 4]], ["Fil", [9, 3, 8]], ["Kurt", [6, 7, 8]],
+    ["Yunus", [3, 7, 10]], ["Kaplan", [9, 8, 6]], ["Kartal", [5, 9, 6]], ["Goril", [9, 5, 8]],
+    ["Kutup ayısı", [9, 5, 6]], ["Tavşan", [1, 7, 3]]
+  ]},
+  { id: "sehir", name: "Dünyanın En Güzel Şehirleri", short: "Şehirler", crit: ["Tarih", "Yemek", "Eğlence"], items: [
+    ["İstanbul", [10, 10, 9]], ["Roma", [10, 9, 7]], ["Paris", [9, 9, 9]], ["Tokyo", [7, 10, 10]],
+    ["New York", [6, 8, 10]], ["Londra", [9, 6, 8]], ["Barselona", [8, 9, 10]], ["Kahire", [10, 6, 5]],
+    ["Dubai", [3, 7, 8]], ["Venedik", [9, 7, 6]]
+  ]},
+  { id: "spor", name: "En İyi Spor Dalları", short: "Spor Dalları", crit: ["Heyecan", "Zorluk", "Eğlence"], items: [
+    ["Futbol", [10, 7, 10]], ["Basketbol", [9, 7, 9]], ["Tenis", [7, 8, 7]], ["Boks", [8, 10, 6]],
+    ["Yüzme", [5, 8, 7]], ["Satranç", [6, 9, 6]], ["Voleybol", [8, 6, 9]], ["Formula 1", [10, 9, 8]],
+    ["Dağcılık", [9, 10, 6]], ["Bowling", [4, 3, 8]]
+  ]},
+  { id: "meslek", name: "En İyi Meslekler", short: "Meslekler", crit: ["Maaş", "Saygınlık", "Rahatlık"], items: [
+    ["Doktor", [9, 10, 3]], ["Yazılımcı", [9, 7, 6]], ["Öğretmen", [4, 9, 6]], ["Pilot", [9, 8, 4]],
+    ["Avukat", [8, 8, 4]], ["YouTuber", [7, 6, 8]], ["Çiftçi", [4, 6, 4]], ["Futbolcu", [10, 8, 5]],
+    ["Mimar", [7, 8, 5]], ["Aşçı", [5, 6, 3]]
+  ]},
+  { id: "telefon", name: "En İyi Telefon Markaları", short: "Telefonlar", crit: ["Kamera", "Performans", "Prestij"], items: [
+    ["iPhone Pro", [9, 10, 10]], ["Samsung Galaxy Ultra", [10, 9, 8]], ["Google Pixel", [9, 8, 6]], ["Xiaomi", [8, 8, 5]],
+    ["Huawei Pura", [9, 8, 6]], ["OnePlus", [7, 9, 5]], ["Nokia 3310", [1, 1, 6]], ["Sony Xperia", [8, 7, 5]],
+    ["Oppo", [7, 7, 5]], ["Casper Via", [4, 4, 3]]
+  ]},
+  { id: "icecek", name: "En İyi İçecekler", short: "İçecekler", crit: ["Lezzet", "Ferahlık", "Sağlık"], items: [
+    ["Türk kahvesi", [9, 4, 6]], ["Çay", [9, 6, 7]], ["Ayran", [7, 9, 8]], ["Kola", [8, 8, 2]],
+    ["Limonata", [8, 10, 5]], ["Portakal suyu", [8, 8, 8]], ["Su", [3, 9, 10]], ["Salep", [9, 3, 5]],
+    ["Şalgam", [6, 7, 6]], ["Boza", [6, 4, 5]]
+  ]}
+];
+
+const S = {
+  screen: "names", names: ["", ""], cat: null, items: [], idx: 0,
+  budget: [BUDGET, BUDGET], won: [[], []],
+  phase: "bidding", amount: 0, leader: -1, acting: 0, sale: null, step: 0, confirmExit: false
+};
+
+const app = document.getElementById("app");
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function shuffle(a) {
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function maxBid(t) {
+  const reserve = Math.max(0, SLOTS - S.won[t].length - 1);
+  return S.budget[t] - reserve;
+}
+function critTotal(t, ci) {
+  return S.won[t].reduce((s, x) => s + x.scores[ci], 0);
+}
+
+/* ---------- Ekranlar ---------- */
+function rNames() {
+  return `
+    <section style="display:flex;flex-direction:column;gap:12px">
+      <p class="eyebrow">İki takım · ${BUDGET} dolar · ${SLOTS} parça</p>
+      <h1>Açık Artırma Düellosu</h1>
+      <p class="lede">Karşılıklı artırın, beş parça kapın. Hangi takımın seçimi daha iyi, puanlayıp oyun karar verir.</p>
+    </section>
+    <div class="rules">
+      <div><b>${BUDGET}$</b><span>her takımın bütçesi</span></div>
+      <div><b>${SLOTS}</b><span>parça seçilir</span></div>
+      <div><b>3</b><span>kritere göre puan</span></div>
+    </div>
+    <div class="fields">
+      <div class="field t0"><label for="n0">1. takımın adı</label>
+        <input id="n0" maxlength="18" placeholder="Takım 1" autocomplete="off" value="${esc(S.names[0])}"></div>
+      <div class="field t1"><label for="n1">2. takımın adı</label>
+        <input id="n1" maxlength="18" placeholder="Takım 2" autocomplete="off" value="${esc(S.names[1])}"></div>
+    </div>
+    <button class="btn wide t0" data-act="toMenu">Kategori seçmeye geç</button>`;
+}
+
+function rMenu() {
+  const cards = CATS.map(c => `
+    <button class="cat" data-act="pick" data-id="${c.id}">
+      <h3>${esc(c.name)}</h3>
+      <div class="crit-list">${c.crit.map(x => `<span>${esc(x)}</span>`).join("")}</div>
+      <span class="meta">${c.items.length} parça, her takım ${SLOTS} tanesini alır</span>
+    </button>`).join("");
+  return `
+    <section style="display:flex;flex-direction:column;gap:12px">
+      <p class="eyebrow">Ana menü</p>
+      <h2>Bir kategori seç</h2>
+      <div class="vs"><span class="tag t0">${esc(S.names[0])}</span><i>KARŞI</i><span class="tag t1">${esc(S.names[1])}</span></div>
+    </section>
+    <div class="cats">${cards}</div>
+    <button class="link" data-act="toNames">← Takım adlarını değiştir</button>`;
+}
+
+function teamCol(t) {
+  const on = S.phase === "bidding" && S.acting === t;
+  const list = S.won[t].map(x => `<li><span>${esc(x.name)}</span><b>$${x.price}</b></li>`).join("");
+  const empty = Array.from({ length: SLOTS - S.won[t].length }, () => `<li class="slot"><span>boş</span></li>`).join("");
+  return `
+    <div class="team t${t}${on ? " on" : ""}">
+      <span class="tname">${esc(S.names[t])}</span>
+      <span class="money">$${S.budget[t]}</span>
+      <span class="count">${S.won[t].length}/${SLOTS} parça</span>
+      <ul class="won">${list}${empty}</ul>
+    </div>`;
+}
+
+function rAct() {
+  const t = S.acting;
+  const mb = maxBid(t);
+  const btns = [1, 2, 5].map(n => {
+    const nb = S.amount + n;
+    return `<button class="btn" data-act="bid" data-n="${n}" ${nb > mb ? "disabled" : ""}>+$${n}<small>teklif $${nb}</small></button>`;
+  }).join("");
+  const canRaise = S.amount + 1 <= mb;
+  const hint = canRaise
+    ? `En fazla $${mb} teklif verebilirsin (boş yerler için $1'er ayrılır).`
+    : `Bütçen daha fazla artırmaya yetmiyor. Pas geçmen gerekiyor.`;
+  const passTxt = S.leader === -1
+    ? "Pas geç, rakip bedava alır"
+    : `Pas geç, rakip ${S.amount} dolara alır`;
+  return `
+    <div class="act t${t}">
+      <p class="turn">Sıra: <b>${esc(S.names[t])}</b></p>
+      <div class="raise">${btns}</div>
+      <button class="btn ghost" data-act="pass">${passTxt}</button>
+      <p class="hint">${hint}</p>
+    </div>`;
+}
+
+function rSold() {
+  const s = S.sale;
+  const last = S.idx === S.items.length - 1;
+  const msg = s.auto
+    ? "Rakibin kontenjanı dolduğu için bu parça bedava geldi."
+    : (s.price === 0 ? "Bedava aldı." : `${s.price} dolar ödedi.`);
+  return `
+    <div class="sold t${s.w} pop">
+      <h2>SATILDI</h2>
+      <p><b>${esc(S.names[s.w])}</b> aldı. ${msg}</p>
+      <button class="btn wide" data-act="next">${last ? "Sonuçlara geç" : "Sıradaki parça"}</button>
+    </div>`;
+}
+
+function rAuction() {
+  const it = S.items[S.idx];
+  const sold = S.phase === "sold";
+  const tcClass = S.leader === -1 ? "" : ` t${S.leader}`;
+  const whoTxt = S.leader === -1 ? "Henüz teklif yok" : esc(S.names[S.leader]);
+  return `
+    <header class="bar">
+      <button class="btn ghost small" data-act="askExit">← Menüye dön</button>
+      <span class="eyebrow">${esc(S.cat.short)} · Parça ${S.idx + 1}/${S.items.length}</span>
+    </header>
+    ${S.confirmExit ? `
+    <div class="confirm pop">
+      <p><b>Oyundan çıkılsın mı?</b> Şu anki artırma sıfırlanır, kategori menüsüne dönersin.</p>
+      <div class="confirm-btns">
+        <button class="btn" data-act="menu">Evet, menüye dön</button>
+        <button class="btn ghost" data-act="stay">Oyuna devam et</button>
+      </div>
+    </div>` : ""}
+    <div class="teams">${teamCol(0)}${teamCol(1)}</div>
+    <section class="lot">
+      <h2 class="lot-name">${esc(it.name)}</h2>
+      <div class="crit-list">${S.cat.crit.map(x => `<span>${esc(x)}</span>`).join("")}</div>
+      <p class="lot-note">Puanlar en sonda açılır. Parçanın değerini tahmin et.</p>
+      ${sold ? "" : `
+      <div class="bidline${tcClass}">
+        <div><small class="eyebrow">Güncel teklif</small><div class="amt">$${S.amount}</div></div>
+        <div class="who"><small>${S.leader === -1 ? "Durum" : "Önde"}</small>${whoTxt}</div>
+      </div>`}
+    </section>
+    ${sold ? rSold() : rAct()}`;
+}
+
+function rReveal() {
+  const c = S.cat.crit;
+  const step = S.step;
+  const run = t => { let s = 0; for (let i = 0; i < step; i++) s += critTotal(t, i); return s; };
+  const lineup = t => {
+    const head = `<div class="row head"><span></span>${c.map(x => `<span>${esc(x)}</span>`).join("")}</div>`;
+    const rows = S.won[t].map(it => `
+      <div class="row"><span class="nm">${esc(it.name)}<i>$${it.price}</i></span>
+        ${it.scores.map((v, ci) => `<span class="sc ${step > ci ? "on" : ""}">${step > ci ? v : "?"}</span>`).join("")}
+      </div>`).join("");
+    const tot = `<div class="row total"><span class="nm"><b>Toplam</b></span>
+      ${c.map((_, ci) => `<span class="sc ${step > ci ? "on" : ""}">${step > ci ? critTotal(t, ci) : "-"}</span>`).join("")}</div>`;
+    return `<section class="lineup t${t}"><h3>${esc(S.names[t])}</h3>${head}${rows}${tot}</section>`;
+  };
+
+  let bottom;
+  if (step < c.length) {
+    bottom = `<div class="actions">
+      <button class="btn wide" data-act="reveal">Kriteri aç: ${esc(c[step])}</button>
+      <button class="btn ghost wide" data-act="revealAll">Hepsini aç</button></div>`;
+  } else {
+    const tot = [0, 1].map(t => c.reduce((s, _, ci) => s + critTotal(t, ci), 0));
+    let w = -1, why = "";
+    if (tot[0] !== tot[1]) w = tot[0] > tot[1] ? 0 : 1;
+    else if (S.budget[0] !== S.budget[1]) { w = S.budget[0] > S.budget[1] ? 0 : 1; why = "Puanlar eşit çıktı. Artan bütçe farkı belirledi."; }
+    const wins = c.map((x, ci) => {
+      const a = critTotal(0, ci), b = critTotal(1, ci);
+      const lead = a === b ? "berabere" : esc(S.names[a > b ? 0 : 1]);
+      return `<span><b>${esc(x)}:</b> ${a} - ${b}, ${lead}</span>`;
+    }).join("");
+    bottom = `
+      <section class="verdict ${w === -1 ? "" : "t" + w} pop">
+        <p class="eyebrow">Oyunun kararı</p>
+        <h2>${w === -1 ? "Berabere" : esc(S.names[w]) + " kazandı"}</h2>
+        <p>Toplam puan: ${tot[0]} - ${tot[1]}</p>
+        ${why ? `<p class="hint">${why}</p>` : ""}
+        <div class="crit-wins">${wins}</div>
+      </section>
+      <div class="actions">
+        <button class="btn wide" data-act="again">Aynı kategoriyi tekrar oyna</button>
+        <button class="btn ghost wide" data-act="menu">Kategorilere dön</button>
+      </div>`;
+  }
+  return `
+    <section style="display:flex;flex-direction:column;gap:10px">
+      <p class="eyebrow">${esc(S.cat.name)}</p>
+      <h2>Puanlama</h2>
+    </section>
+    <div class="score">
+      <div class="t0"><span>${esc(S.names[0])}</span><b>${run(0)}</b></div>
+      <div class="dash">-</div>
+      <div class="t1"><span>${esc(S.names[1])}</span><b>${run(1)}</b></div>
+    </div>
+    ${lineup(0)}${lineup(1)}
+    ${bottom}`;
+}
+
+function render(top) {
+  const f = { names: rNames, menu: rMenu, auction: rAuction, reveal: rReveal }[S.screen];
+  app.innerHTML = f();
+  if (top) window.scrollTo(0, 0);
+}
+function go(screen) { S.screen = screen; render(true); }
+
+/* ---------- Oyun akışı ---------- */
+function startAuction(catId) {
+  S.cat = CATS.find(c => c.id === catId);
+  S.items = shuffle(S.cat.items.map(x => ({ name: x[0], scores: x[1] })));
+  S.idx = 0; S.budget = [BUDGET, BUDGET]; S.won = [[], []]; S.step = 0; S.confirmExit = false;
+  openItem();
+  go("auction");
+}
+function openItem() {
+  if (S.idx >= S.items.length) { S.step = 0; S.screen = "reveal"; return; }
+  if (S.won[0].length >= SLOTS || S.won[1].length >= SLOTS) {
+    const w = S.won[0].length >= SLOTS ? 1 : 0;
+    sell(w, 0, true);
+    return;
+  }
+  S.phase = "bidding"; S.amount = 0; S.leader = -1; S.acting = S.idx % 2; S.sale = null;
+}
+function sell(w, price, auto) {
+  const it = S.items[S.idx];
+  S.budget[w] -= price;
+  S.won[w].push({ name: it.name, scores: it.scores, price });
+  S.sale = { w, price, auto };
+  S.phase = "sold";
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-act]");
+  if (!b || b.disabled) return;
+  const a = b.dataset.act;
+  if (a === "toMenu") {
+    S.names = S.names.map((n, i) => n.trim() || "Takım " + (i + 1));
+    if (S.names[0].toLowerCase() === S.names[1].toLowerCase()) S.names[1] += " 2";
+    go("menu");
+  } else if (a === "toNames") { go("names"); }
+  else if (a === "pick") { startAuction(b.dataset.id); }
+  else if (a === "menu") { S.confirmExit = false; go("menu"); }
+  else if (a === "askExit") { S.confirmExit = true; render(true); }
+  else if (a === "stay") { S.confirmExit = false; render(false); }
+  else if (a === "again") { startAuction(S.cat.id); }
+  else if (a === "bid") {
+    S.amount += Number(b.dataset.n); S.leader = S.acting; S.acting = 1 - S.acting; render(false);
+  } else if (a === "pass") {
+    sell(1 - S.acting, S.amount, false); render(false);
+  } else if (a === "next") {
+    S.idx += 1; openItem(); render(true);
+  } else if (a === "reveal") { S.step += 1; render(false); }
+  else if (a === "revealAll") { S.step = S.cat.crit.length; render(false); }
+});
+document.addEventListener("input", e => {
+  if (e.target.id === "n0") S.names[0] = e.target.value;
+  if (e.target.id === "n1") S.names[1] = e.target.value;
+});
+
+render(false);
+</script>
+</body>
+</html>
