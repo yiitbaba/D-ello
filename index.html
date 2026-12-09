@@ -177,6 +177,17 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px
 .rounds li b { font-family: var(--display); font-weight: 400; font-variant-numeric: tabular-nums; }
 .rounds li i { grid-column: 1 / -1; font-style: normal; font-size: .8rem; color: var(--muted); overflow-wrap: anywhere; }
 
+/* Çevrimiçi oda */
+.stack { display: flex; flex-direction: column; gap: 12px; }
+.roomcode { font: 400 3.2rem/1 var(--display); letter-spacing: .16em; text-align: center; color: var(--a); background: var(--panel-2); border: 2px dashed var(--line); border-radius: 12px; padding: 18px 8px 18px calc(8px + .16em); user-select: all; -webkit-user-select: all; }
+.net { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; font: 700 .78rem/1.2 var(--cond); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.net i { width: 9px; height: 9px; border-radius: 50%; background: #5BD18B; flex-shrink: 0; }
+.net.off i { background: var(--bad); }
+.net b { color: var(--ink); font-weight: 700; overflow-wrap: anywhere; }
+.net .link { padding: 0; margin-left: auto; font: 700 .78rem/1.2 var(--cond); letter-spacing: .1em; text-transform: uppercase; }
+.you { font: 700 .66rem/1 var(--cond); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-left: 6px; white-space: nowrap; }
+.field input.code-in { text-transform: uppercase; text-align: center; letter-spacing: .3em; font: 400 1.7rem/1.2 var(--display); }
+
 /* Tokmak, final ve konfeti */
 .sold-top { display: flex; align-items: center; gap: 14px; }
 .gavel { width: 120px; height: 90px; flex-shrink: 0; color: var(--tc); }
@@ -242,7 +253,12 @@ const CATS = [
     ["Range Rover", [9, 6, 9]], ["Toyota Corolla", [6, 4, 3]], ["Fiat Egea", [5, 3, 2]], ["Tofaş Şahin", [2, 2, 1]],
     ["BMW M5", [7, 9, 8]], ["Audi RS6", [7, 9, 8]], ["Mercedes-AMG GT", [5, 9, 9]], ["Lexus LS", [10, 6, 9]],
     ["Volvo XC90", [9, 5, 7]], ["Aston Martin DB12", [6, 9, 10]], ["Honda Civic", [6, 5, 4]], ["Renault Clio", [5, 4, 3]],
-    ["Dacia Duster", [5, 3, 2]], ["Togg T10X", [8, 6, 6]]
+    ["Dacia Duster", [5, 3, 2]], ["Togg T10X", [8, 6, 6]],
+    ["Lamborghini Aventador", [4, 10, 9]], ["McLaren 720S", [4, 10, 9]], ["Bentley Continental GT", [9, 8, 10]], ["Maybach S 680", [10, 7, 10]],
+    ["Porsche Taycan", [8, 9, 8]], ["Nissan GT-R", [5, 9, 6]], ["Ford Mustang", [5, 8, 6]], ["Chevrolet Corvette", [5, 9, 7]],
+    ["Volkswagen Golf", [6, 5, 4]], ["Hyundai i20", [5, 4, 3]], ["Peugeot 3008", [7, 5, 5]], ["Opel Astra", [6, 5, 4]],
+    ["Škoda Octavia", [7, 5, 4]], ["Jeep Wrangler", [4, 4, 5]], ["Land Rover Defender", [6, 5, 7]], ["Tesla Model 3", [7, 8, 6]],
+    ["Lada Niva", [2, 2, 1]], ["Kia Sportage", [7, 5, 5]], ["Mini Cooper", [5, 6, 6]], ["Renault 12 Toros", [3, 2, 1]]
   ]},
   { id: "tatil", name: "Dünyanın En Güzel Tatil Yerleri", short: "Tatil Yerleri", crit: ["Manzara", "Eğlence", "Huzur"], items: [
     ["Maldivler", [10, 5, 10]], ["Bali", [9, 8, 8]], ["Santorini", [10, 6, 8]], ["Paris", [7, 8, 5]],
@@ -250,7 +266,12 @@ const CATS = [
     ["Tokyo", [7, 9, 5]], ["İsviçre Alpleri", [10, 6, 9]],
     ["Seyşeller", [10, 5, 9]], ["Phuket", [9, 8, 7]], ["Marmaris", [7, 8, 6]], ["Amalfi Kıyısı", [10, 6, 8]],
     ["Las Vegas", [4, 10, 2]], ["Uludağ", [7, 7, 7]], ["İbiza", [7, 10, 3]], ["Norveç Fiyortları", [10, 3, 10]],
-    ["Cancún", [8, 9, 6]], ["Sapanca", [8, 4, 9]]
+    ["Cancún", [8, 9, 6]], ["Sapanca", [8, 4, 9]],
+    ["Venedik", [9, 5, 5]], ["Mykonos", [8, 10, 5]], ["Dubrovnik", [9, 6, 6]], ["Hawaii", [10, 8, 8]],
+    ["Bora Bora", [10, 5, 10]], ["Fethiye", [9, 7, 7]], ["Çeşme", [8, 9, 6]], ["Kaş", [9, 6, 8]],
+    ["Cunda Adası", [8, 4, 9]], ["Yeni Zelanda", [10, 6, 8]], ["İzlanda", [10, 4, 9]], ["Barselona", [8, 9, 6]],
+    ["Miami", [7, 10, 4]], ["Rio de Janeiro", [9, 10, 4]], ["Kuşadası", [6, 8, 5]], ["Akyaka", [8, 4, 9]],
+    ["Karadeniz Yaylaları", [9, 3, 10]], ["Pamukkale", [9, 3, 6]], ["Zakynthos", [9, 7, 7]], ["Cinque Terre", [10, 5, 8]]
   ]},
   { id: "guc", name: "En İyi Süper Güçler", short: "Süper Güçler", crit: ["Güç", "Kullanışlılık", "Savunma"], items: [
     ["Uçmak", [6, 9, 5]], ["Görünmezlik", [5, 9, 8]], ["Zamanı durdurmak", [9, 10, 9]], ["Süper kuvvet", [8, 5, 7]],
@@ -258,7 +279,12 @@ const CATS = [
     ["Telekinezi", [8, 9, 8]], ["Hızlı iyileşme", [5, 7, 9]],
     ["Buz kontrolü", [7, 6, 7]], ["Şimşek hızı", [7, 9, 8]], ["Şekil değiştirme", [6, 9, 7]], ["Geleceği görmek", [4, 10, 6]],
     ["Devleşmek", [9, 5, 6]], ["Yerçekimi kontrolü", [9, 8, 8]], ["Suda nefes almak", [3, 5, 4]], ["Duvarlara tırmanmak", [3, 6, 4]],
-    ["Kalkan oluşturmak", [4, 7, 10]], ["Hayvanlarla konuşmak", [2, 5, 3]]
+    ["Kalkan oluşturmak", [4, 7, 10]], ["Hayvanlarla konuşmak", [2, 5, 3]],
+    ["Elektrik kontrolü", [8, 6, 6]], ["Manyetizma", [8, 7, 7]], ["Zehir bağışıklığı", [2, 5, 8]], ["Zihin kontrolü", [9, 10, 8]],
+    ["Klonlama", [6, 9, 6]], ["Zamanda yolculuk", [9, 10, 8]], ["Gerçekliği değiştirmek", [10, 10, 10]], ["Hava durumunu kontrol etmek", [9, 5, 6]],
+    ["Toprak kontrolü", [8, 5, 8]], ["Su kontrolü", [7, 6, 7]], ["Rüzgar kontrolü", [7, 6, 6]], ["Lazer gözler", [8, 5, 4]],
+    ["X-ray görüş", [3, 7, 2]], ["Fotoğrafik hafıza", [1, 8, 1]], ["Sonsuz enerji", [6, 8, 7]], ["Her dili konuşmak", [1, 7, 1]],
+    ["Uzayda yaşayabilmek", [3, 4, 6]], ["Şans kontrolü", [5, 9, 7]], ["Her şeyi iyileştirmek", [4, 9, 5]], ["Duvarlardan geçmek", [4, 8, 8]]
   ]},
   { id: "yemek", name: "Dünyanın En Lezzetli Yemekleri", short: "Yemekler", crit: ["Lezzet", "Doyuruculuk", "Sağlık"], items: [
     ["İskender", [9, 9, 4]], ["Pizza", [9, 8, 3]], ["Suşi", [8, 5, 8]], ["Mantı", [8, 8, 6]],
@@ -266,7 +292,12 @@ const CATS = [
     ["Mevsim salatası", [4, 3, 10]], ["Baklava", [10, 3, 1]],
     ["Adana kebap", [9, 8, 5]], ["Kuru fasulye", [8, 9, 7]], ["Karnıyarık", [8, 7, 6]], ["Pide", [8, 8, 4]],
     ["Çiğ köfte", [8, 4, 6]], ["Makarna", [7, 8, 4]], ["Omlet", [7, 6, 7]], ["Sütlaç", [8, 4, 3]],
-    ["Kumpir", [7, 9, 3]], ["Izgara somon", [8, 6, 10]]
+    ["Kumpir", [7, 9, 3]], ["Izgara somon", [8, 6, 10]],
+    ["Tavuk döner", [7, 8, 5]], ["Köfte ekmek", [8, 8, 4]], ["Menemen", [8, 6, 6]], ["Sarma", [8, 6, 7]],
+    ["Etli dolma", [8, 7, 6]], ["İmam bayıldı", [8, 5, 7]], ["Künefe", [10, 5, 2]], ["Gözleme", [8, 7, 5]],
+    ["Simit", [6, 5, 4]], ["Tantuni", [8, 7, 4]], ["Börek", [8, 7, 3]], ["Taco", [8, 7, 4]],
+    ["Ramen", [8, 8, 5]], ["Lazanya", [9, 9, 3]], ["Cheesecake", [9, 4, 2]], ["Kızarmış tavuk", [9, 8, 2]],
+    ["Humus", [7, 5, 9]], ["Pilav üstü nohut", [7, 8, 6]], ["Hünkar beğendi", [9, 8, 5]], ["Patates kızartması", [8, 5, 1]]
   ]},
   { id: "hayvan", name: "Hayvanlar Aleminin Şampiyonu", short: "Hayvanlar", crit: ["Güç", "Hız", "Zeka"], items: [
     ["Aslan", [9, 7, 5]], ["Çita", [4, 10, 4]], ["Fil", [9, 3, 8]], ["Kurt", [6, 7, 8]],
@@ -274,7 +305,12 @@ const CATS = [
     ["Kutup ayısı", [9, 5, 6]], ["Tavşan", [1, 7, 3]],
     ["Gergedan", [9, 4, 3]], ["Orka", [9, 8, 10]], ["Leopar", [7, 9, 5]], ["Timsah", [8, 5, 3]],
     ["Ahtapot", [3, 5, 9]], ["Şempanze", [6, 6, 9]], ["At", [6, 9, 5]], ["Köpek", [4, 6, 7]],
-    ["Karga", [2, 6, 8]], ["Penguen", [2, 3, 5]]
+    ["Karga", [2, 6, 8]], ["Penguen", [2, 3, 5]],
+    ["Boz ayı", [9, 6, 6]], ["Su aygırı", [9, 4, 3]], ["Anakonda", [8, 3, 3]], ["Büyük beyaz köpekbalığı", [9, 9, 4]],
+    ["Doğan", [3, 10, 6]], ["Zürafa", [6, 6, 4]], ["Orangutan", [7, 3, 9]], ["Kedi", [2, 6, 7]],
+    ["Kanguru", [6, 7, 4]], ["Panda", [6, 2, 4]], ["Jaguar", [8, 8, 5]], ["Komodo ejderi", [7, 5, 4]],
+    ["Kobra", [4, 7, 4]], ["Arı", [1, 5, 5]], ["Karınca", [3, 3, 6]], ["Bizon", [8, 6, 3]],
+    ["Mavi balina", [10, 5, 7]], ["Baykuş", [2, 6, 7]], ["Geyik", [4, 8, 3]], ["Papağan", [1, 5, 8]]
   ]},
   { id: "sehir", name: "Dünyanın En Güzel Şehirleri", short: "Şehirler", crit: ["Tarih", "Yemek", "Eğlence"], items: [
     ["İstanbul", [10, 10, 9]], ["Roma", [10, 9, 7]], ["Paris", [9, 9, 9]], ["Tokyo", [7, 10, 10]],
@@ -282,7 +318,12 @@ const CATS = [
     ["Dubai", [3, 7, 8]], ["Venedik", [9, 7, 6]],
     ["Atina", [10, 7, 6]], ["Berlin", [7, 6, 9]], ["Madrid", [8, 8, 9]], ["Prag", [9, 7, 7]],
     ["Bangkok", [6, 9, 10]], ["Rio de Janeiro", [5, 7, 10]], ["Singapur", [4, 9, 7]], ["Marakeş", [9, 8, 6]],
-    ["Viyana", [9, 7, 6]], ["İzmir", [7, 9, 7]]
+    ["Viyana", [9, 7, 6]], ["İzmir", [7, 9, 7]],
+    ["Budapeşte", [9, 7, 8]], ["Lizbon", [8, 8, 8]], ["Amsterdam", [7, 6, 9]], ["Seul", [6, 9, 9]],
+    ["Pekin", [10, 8, 6]], ["Mumbai", [7, 9, 8]], ["Mexico City", [8, 10, 8]], ["Buenos Aires", [7, 9, 9]],
+    ["Sidney", [4, 7, 9]], ["Los Angeles", [3, 7, 9]], ["Las Vegas", [1, 5, 10]], ["Cenevre", [6, 6, 5]],
+    ["Floransa", [10, 8, 6]], ["Moskova", [8, 6, 7]], ["Ankara", [7, 6, 5]], ["Bursa", [8, 9, 5]],
+    ["Gaziantep", [8, 10, 5]], ["Mardin", [10, 8, 4]], ["Edirne", [8, 7, 4]], ["Trabzon", [6, 8, 6]]
   ]},
   { id: "spor", name: "En İyi Spor Dalları", short: "Spor Dalları", crit: ["Heyecan", "Zorluk", "Eğlence"], items: [
     ["Futbol", [10, 7, 10]], ["Basketbol", [9, 7, 9]], ["Tenis", [7, 8, 7]], ["Boks", [8, 10, 6]],
@@ -290,7 +331,12 @@ const CATS = [
     ["Dağcılık", [9, 10, 6]], ["Bowling", [4, 3, 8]],
     ["Golf", [4, 7, 5]], ["Judo", [7, 8, 6]], ["Kayak", [9, 8, 9]], ["Sörf", [9, 8, 10]],
     ["Atletizm", [7, 8, 5]], ["Hentbol", [8, 7, 7]], ["Jimnastik", [7, 10, 5]], ["Güreş", [8, 9, 6]],
-    ["Badminton", [6, 6, 7]], ["Masa tenisi", [7, 6, 8]]
+    ["Badminton", [6, 6, 7]], ["Masa tenisi", [7, 6, 8]],
+    ["Rugby", [9, 9, 7]], ["Beyzbol", [6, 6, 7]], ["Amerikan futbolu", [9, 8, 8]], ["Buz hokeyi", [9, 9, 8]],
+    ["Kriket", [5, 6, 6]], ["Okçuluk", [5, 7, 6]], ["Eskrim", [7, 8, 6]], ["Halter", [6, 9, 3]],
+    ["Bisiklet yarışı", [7, 9, 6]], ["Tekvando", [7, 8, 6]], ["MMA", [10, 10, 7]], ["Kürek", [5, 9, 4]],
+    ["Yelken", [6, 7, 7]], ["Paraşüt", [10, 6, 9]], ["Triatlon", [6, 10, 4]], ["Kaykay", [8, 8, 10]],
+    ["Dalış", [7, 7, 8]], ["Su topu", [8, 9, 7]], ["Snowboard", [9, 8, 10]], ["Dart", [5, 4, 8]]
   ]},
   { id: "meslek", name: "En İyi Meslekler", short: "Meslekler", crit: ["Maaş", "Saygınlık", "Rahatlık"], items: [
     ["Doktor", [9, 10, 3]], ["Yazılımcı", [9, 7, 6]], ["Öğretmen", [4, 9, 6]], ["Pilot", [9, 8, 4]],
@@ -298,7 +344,12 @@ const CATS = [
     ["Mimar", [7, 8, 5]], ["Aşçı", [5, 6, 3]],
     ["Mühendis", [7, 8, 5]], ["Hemşire", [4, 9, 2]], ["Polis", [4, 8, 3]], ["Gazeteci", [4, 7, 3]],
     ["Berber", [4, 5, 6]], ["Müzisyen", [6, 7, 7]], ["Diş hekimi", [8, 8, 5]], ["Şoför", [4, 4, 3]],
-    ["Astronot", [8, 10, 2]], ["Bankacı", [8, 6, 6]]
+    ["Astronot", [8, 10, 2]], ["Bankacı", [8, 6, 6]],
+    ["Hakim", [8, 10, 5]], ["Cerrah", [10, 10, 2]], ["Eczacı", [7, 8, 6]], ["Psikolog", [6, 8, 5]],
+    ["Veteriner", [6, 8, 4]], ["İtfaiyeci", [4, 9, 2]], ["Asker", [4, 9, 2]], ["Elektrikçi", [5, 5, 5]],
+    ["Tesisatçı", [5, 4, 4]], ["Muhasebeci", [6, 6, 6]], ["Grafik tasarımcı", [6, 6, 7]], ["Fotoğrafçı", [5, 6, 7]],
+    ["Oyuncu", [8, 7, 5]], ["Yazar", [5, 8, 8]], ["Akademisyen", [5, 9, 7]], ["Girişimci", [9, 7, 3]],
+    ["Gemi kaptanı", [8, 8, 3]], ["Garson", [3, 3, 3]], ["Fizyoterapist", [6, 7, 5]], ["Emlakçı", [7, 4, 6]]
   ]},
   { id: "telefon", name: "En İyi Telefon Markaları", short: "Telefonlar", crit: ["Kamera", "Performans", "Prestij"], items: [
     ["iPhone Pro", [9, 10, 10]], ["Samsung Galaxy Ultra", [10, 9, 8]], ["Google Pixel", [9, 8, 6]], ["Xiaomi", [8, 8, 5]],
@@ -306,7 +357,12 @@ const CATS = [
     ["Oppo", [7, 7, 5]], ["Casper Via", [4, 4, 3]],
     ["Honor", [7, 7, 4]], ["Motorola", [6, 6, 4]], ["Realme", [6, 7, 3]], ["Nothing Phone", [6, 7, 6]],
     ["Asus ROG Phone", [6, 10, 6]], ["Vivo", [8, 7, 4]], ["Tecno", [4, 4, 2]], ["General Mobile", [4, 4, 3]],
-    ["Samsung Galaxy A", [6, 6, 5]], ["Tuşlu telefon", [1, 1, 2]]
+    ["Samsung Galaxy A", [6, 6, 5]], ["Tuşlu telefon", [1, 1, 2]],
+    ["iPhone SE", [5, 6, 6]], ["iPhone 12", [7, 7, 6]], ["Samsung Galaxy S", [9, 9, 8]], ["Samsung Galaxy Fold", [8, 9, 10]],
+    ["Samsung Galaxy Z Flip", [7, 8, 8]], ["Xiaomi Redmi", [6, 6, 3]], ["Xiaomi 14 Ultra", [10, 9, 6]], ["Poco", [6, 8, 3]],
+    ["Oppo Find X", [9, 9, 6]], ["Honor Magic", [8, 9, 6]], ["Google Pixel Fold", [8, 8, 7]], ["Fairphone", [4, 4, 5]],
+    ["BlackBerry", [2, 2, 6]], ["Nokia Lumia", [5, 3, 4]], ["Samsung Galaxy M", [5, 5, 3]], ["Huawei Mate", [9, 9, 7]],
+    ["Vestel Venus", [4, 4, 3]], ["Reeder", [3, 3, 2]], ["LG Velvet", [6, 6, 4]], ["HTC One", [5, 4, 4]]
   ]},
   { id: "icecek", name: "En İyi İçecekler", short: "İçecekler", crit: ["Lezzet", "Ferahlık", "Sağlık"], items: [
     ["Türk kahvesi", [9, 4, 6]], ["Çay", [9, 6, 7]], ["Ayran", [7, 9, 8]], ["Kola", [8, 8, 2]],
@@ -314,28 +370,48 @@ const CATS = [
     ["Şalgam", [6, 7, 6]], ["Boza", [6, 4, 5]],
     ["Kefir", [6, 7, 9]], ["Soda", [4, 8, 5]], ["Buzlu çay", [7, 9, 5]], ["Enerji içeceği", [6, 6, 1]],
     ["Sıcak çikolata", [9, 3, 3]], ["Yeşil çay", [6, 6, 10]], ["Nane limon", [8, 9, 7]], ["Milkshake", [9, 6, 2]],
-    ["Hindistan cevizi suyu", [7, 9, 9]], ["Smoothie", [8, 8, 8]]
+    ["Hindistan cevizi suyu", [7, 9, 9]], ["Smoothie", [8, 8, 8]],
+    ["Espresso", [8, 5, 6]], ["Latte", [8, 5, 5]], ["Soğuk kahve", [8, 8, 5]], ["Elma suyu", [7, 7, 6]],
+    ["Vişne suyu", [8, 8, 6]], ["Şeftali suyu", [8, 7, 5]], ["Limonlu soda", [6, 9, 5]], ["Meyveli soda", [7, 8, 4]],
+    ["Gazoz", [7, 8, 2]], ["Ihlamur", [6, 4, 9]], ["Adaçayı", [5, 4, 9]], ["Papatya çayı", [5, 4, 9]],
+    ["Kakao", [8, 3, 5]], ["Süt", [6, 5, 9]], ["Kombucha", [5, 8, 8]], ["Frappe", [8, 7, 3]],
+    ["Bubble tea", [8, 7, 2]], ["Hibiskus çayı", [6, 8, 8]], ["Nar suyu", [8, 7, 9]], ["Havuç suyu", [5, 6, 9]]
   ]},
   { id: "futbolcu", name: "En İyi Futbolcular", short: "Futbolcular", crit: ["Teknik", "Hız", "Bitiricilik"], items: [
     ["Lionel Messi", [10, 8, 9]], ["Cristiano Ronaldo", [8, 9, 10]], ["Pelé", [10, 9, 10]], ["Diego Maradona", [10, 8, 8]],
     ["Kylian Mbappé", [8, 10, 9]], ["Erling Haaland", [6, 8, 10]], ["Neymar", [10, 9, 8]], ["Zinedine Zidane", [10, 6, 8]],
     ["Ronaldinho", [10, 8, 8]], ["Luka Modrić", [9, 6, 5]], ["Kevin De Bruyne", [9, 6, 7]], ["Mohamed Salah", [8, 9, 9]],
     ["Arda Güler", [9, 7, 7]], ["Hakan Şükür", [6, 6, 9]], ["Gheorghe Hagi", [9, 6, 8]], ["Andrés Iniesta", [10, 6, 5]],
-    ["Robert Lewandowski", [7, 6, 10]], ["Lamine Yamal", [9, 8, 7]], ["Ronaldo Nazário", [9, 10, 10]], ["Kaká", [9, 8, 8]]
+    ["Robert Lewandowski", [7, 6, 10]], ["Lamine Yamal", [9, 8, 7]], ["Ronaldo Nazário", [9, 10, 10]], ["Kaká", [9, 8, 8]],
+    ["Johan Cruyff", [10, 8, 8]], ["Franz Beckenbauer", [8, 7, 5]], ["Zlatan Ibrahimović", [9, 6, 9]], ["Thierry Henry", [9, 10, 9]],
+    ["Xavi Hernández", [10, 5, 5]], ["Andrea Pirlo", [10, 4, 6]], ["Paolo Maldini", [7, 7, 2]], ["Eden Hazard", [9, 8, 7]],
+    ["Karim Benzema", [9, 6, 9]], ["Harry Kane", [8, 5, 10]], ["Vinícius Júnior", [9, 10, 8]], ["Jude Bellingham", [8, 7, 8]],
+    ["Rivaldo", [10, 7, 9]], ["Eric Cantona", [9, 6, 8]], ["Metin Oktay", [7, 7, 10]], ["Hakan Çalhanoğlu", [9, 6, 7]],
+    ["Burak Yılmaz", [8, 6, 9]], ["Emre Belözoğlu", [9, 6, 6]], ["Sergio Ramos", [6, 7, 5]], ["Arjen Robben", [9, 10, 8]]
   ]},
   { id: "komedyen", name: "En İyi Komedyenler", short: "Komedyenler", crit: ["Espri", "Sahne", "Şöhret"], items: [
     ["Cem Yılmaz", [10, 10, 10]], ["Ata Demirer", [9, 9, 8]], ["Şahan Gökbakar", [8, 8, 9]], ["Yılmaz Erdoğan", [9, 9, 10]],
     ["Kemal Sunal", [10, 9, 10]], ["Münir Özkul", [10, 9, 9]], ["Adile Naşit", [10, 9, 10]], ["Ali Poyrazoğlu", [8, 8, 7]],
     ["Charlie Chaplin", [9, 10, 10]], ["Jim Carrey", [8, 10, 10]], ["Eddie Murphy", [9, 9, 10]], ["Kevin Hart", [8, 9, 9]],
     ["Robin Williams", [10, 10, 10]], ["Dave Chappelle", [10, 9, 9]], ["Rowan Atkinson", [8, 10, 10]], ["Louis de Funès", [9, 10, 9]],
-    ["Trevor Noah", [8, 8, 8]], ["Ricky Gervais", [9, 8, 8]], ["Tolga Çevik", [7, 8, 7]], ["Beyazıt Öztürk", [7, 8, 8]]
+    ["Trevor Noah", [8, 8, 8]], ["Ricky Gervais", [9, 8, 8]], ["Tolga Çevik", [7, 8, 7]], ["Beyazıt Öztürk", [7, 8, 8]],
+    ["Şener Şen", [10, 10, 10]], ["Metin Akpınar", [9, 9, 8]], ["Zeki Alasya", [9, 9, 9]], ["Gülse Birsel", [8, 8, 8]],
+    ["Demet Akbağ", [9, 9, 8]], ["Okan Bayülgen", [8, 8, 8]], ["Engin Günaydın", [8, 8, 8]], ["Rasim Öztekin", [7, 8, 7]],
+    ["Hasan Can Kaya", [8, 8, 8]], ["Gupse Özay", [8, 8, 8]], ["Mike Myers", [8, 9, 9]], ["Adam Sandler", [7, 8, 10]],
+    ["Will Ferrell", [8, 9, 9]], ["Steve Carell", [8, 9, 9]], ["Jerry Seinfeld", [10, 9, 10]], ["John Cleese", [10, 9, 9]],
+    ["Bill Murray", [9, 8, 10]], ["Jack Black", [8, 9, 9]], ["Ben Stiller", [7, 8, 9]], ["Ryan Reynolds", [8, 8, 10]]
   ]},
   { id: "film", name: "En İyi Türk Filmleri", short: "Türk Filmleri", crit: ["Hikaye", "Oyunculuk", "Unutulmazlık"], items: [
     ["Hababam Sınıfı", [8, 9, 10]], ["Eşkıya", [9, 10, 10]], ["G.O.R.A.", [8, 8, 9]], ["A.R.O.G", [8, 8, 9]],
     ["Recep İvedik", [5, 7, 8]], ["Vizontele", [8, 8, 9]], ["Babam ve Oğlum", [10, 9, 10]], ["Organize İşler", [8, 8, 8]],
     ["Yedi Kocalı Hürmüz", [7, 9, 8]], ["Selvi Boylum Al Yazmalım", [9, 9, 10]], ["Düğün Dernek", [7, 8, 8]], ["Av Mevsimi", [8, 8, 7]],
     ["Üç Maymun", [9, 9, 7]], ["Bir Zamanlar Anadolu'da", [10, 10, 8]], ["Kış Uykusu", [10, 10, 8]], ["Ayla", [9, 9, 8]],
-    ["Sürü", [9, 9, 8]], ["Tosun Paşa", [7, 8, 9]], ["Yılanların Öcü", [9, 8, 9]], ["Kolpaçino", [6, 7, 8]]
+    ["Sürü", [9, 9, 8]], ["Tosun Paşa", [7, 8, 9]], ["Yılanların Öcü", [9, 8, 9]], ["Kolpaçino", [6, 7, 8]],
+    ["Şabaniye", [8, 9, 9]], ["Kapıcılar Kralı", [8, 9, 9]], ["Çöpçüler Kralı", [8, 9, 9]], ["Sultan", [8, 9, 9]],
+    ["Gelin", [9, 9, 8]], ["Yol", [10, 9, 9]], ["Susuz Yaz", [9, 8, 7]], ["Uzak", [9, 10, 8]],
+    ["İklimler", [8, 9, 7]], ["Mustang", [9, 9, 8]], ["Propaganda", [8, 8, 8]], ["Çalgı Çengi", [7, 8, 7]],
+    ["Vizontele Tuuba", [8, 8, 8]], ["Muhsin Bey", [9, 10, 9]], ["Şaban Oğlu Şaban", [7, 9, 9]], ["Kurtlar Vadisi: Irak", [6, 7, 8]],
+    ["Nefes: Vatan Sağolsun", [7, 8, 8]], ["Ağır Roman", [8, 8, 8]], ["Dünyayı Kurtaran Adam", [3, 4, 10]], ["Zügürt Ağa", [8, 9, 8]]
   ]}
 ];
 
@@ -391,7 +467,11 @@ function fanfare() {
   [[523, 0], [659, 0.14], [784, 0.28], [1047, 0.42]].forEach(p => tone(p[0], p[1], 0.5, "triangle", 0.25));
   tone(1047, 0.6, 0.9, "triangle", 0.3); tone(784, 0.6, 0.9, "sine", 0.15); tone(659, 0.6, 0.9, "sine", 0.15);
 }
-function sfx(fn) { if (S.cfg.sound) fn(); }
+const SFX = { gavel, drumroll, fanfare };
+function sfx(fn) {
+  if (S.cfg.sound) fn();
+  if (S.online && S.role === "host" && S.connected) netSend({ k: "sfx", n: fn.name });
+}
 
 function loadCustom() {
   try {
@@ -406,8 +486,35 @@ function saveCustom() {
 }
 function getCats() { return CATS.concat(S.custom); }
 
+/* Aynı kategoriyi tekrar oynayınca hep aynı parçalar gelmesin: görülenleri hatırla, önce görülmemişleri seç */
+function loadSeen() {
+  try { const o = JSON.parse(localStorage.getItem("dd_seen_v1") || "{}"); return o && typeof o === "object" ? o : {}; }
+  catch (e) { return {}; }
+}
+function saveSeen(o) {
+  try { localStorage.setItem("dd_seen_v1", JSON.stringify(o)); } catch (e) { /* kayıt yoksa oyun yine çalışır */ }
+}
+function pickFresh(cat, need) {
+  const seen = loadSeen();
+  const done = Array.isArray(seen[cat.id]) ? seen[cat.id] : [];
+  const fresh = shuffle(cat.items.filter(x => !done.includes(x[0])));
+  let picked;
+  if (fresh.length >= need) {
+    picked = fresh.slice(0, need);
+    seen[cat.id] = done.concat(picked.map(x => x[0]));
+  } else {
+    const rest = shuffle(cat.items.filter(x => !fresh.includes(x)));
+    picked = fresh.concat(rest.slice(0, need - fresh.length));
+    seen[cat.id] = picked.map(x => x[0]);
+  }
+  saveSeen(seen);
+  return shuffle(picked);
+}
+
 const S = {
-  screen: "names", names: ["", ""],
+  screen: "home", names: ["", ""],
+  decider: -1, online: false, role: null, me: 0, connected: false, guestIn: false,
+  net: { code: "", msg: "", err: "", notice: "", copied: false }, jc: "", jn: "",
   cfg: { mode: "single", fmt: 0, scope: true, sound: true },
   game: { slots: 5, budget: 20, scope: true },
   tour: null, cat: null, items: [], idx: 0,
@@ -432,8 +539,7 @@ function shuffle(a) {
   return a;
 }
 function maxBid(t) {
-  const reserve = Math.max(0, S.game.slots - S.won[t].length - 1);
-  return S.budget[t] - reserve;
+  return S.budget[t];
 }
 function critTotal(t, ci) {
   return S.won[t].reduce((s, x) => s + x.scores[ci], 0);
@@ -448,6 +554,118 @@ function outcome() {
 }
 
 /* ---------- Ekranlar ---------- */
+function netTag() {
+  if (!S.online) return "";
+  return `<p class="net ${S.connected ? "" : "off"}"><i></i>Çevrimiçi · Sen: <b>${esc(S.names[S.me])}</b> · Oda ${esc(S.net.code)}<button class="link" data-act="toggleSound">Ses ${S.cfg.sound ? "açık" : "kapalı"}</button></p>`;
+}
+function guestHold(txt) {
+  return `<div class="panel"><p class="hint">${txt}</p><button class="link" data-act="leaveRoom">← Odadan ayrıl</button></div>`;
+}
+
+function rHome() {
+  return `
+    <section class="stack">
+      <p class="eyebrow">İki takım · bütçeni akıllı harca</p>
+      <h1>Açık Artırma Düellosu</h1>
+      <p class="lede">Karşılıklı artırın, parçaları kapın. Hangi takımın seçimi daha iyi, puanlayıp oyun karar verir.</p>
+      ${S.net.notice ? `<p class="err">${esc(S.net.notice)}</p>` : ""}
+    </section>
+    <div class="actions">
+      <button class="btn wide t1" data-act="goHost">Oda kur<small>farklı telefonlardan düello</small></button>
+      <button class="btn wide t0" data-act="goJoin">Odaya katıl<small>arkadaşının oda kodunu gir</small></button>
+      <button class="btn ghost wide" data-act="goLocal">Aynı telefonda oyna<small>iki takım tek ekranda</small></button>
+    </div>
+    ${/^https?:$/.test(location.protocol) ? "" : `<p class="err">Çevrimiçi mod için oyunu bir web adresinden aç (örneğin GitHub Pages). Dosyayı doğrudan açarsan oda kurulamaz.</p>`}
+    <p class="hint">Oda kurunca 5 karakterli bir kod çıkar. Rakibin kendi telefonundan bu kodla katılır. İkiniz de interneti açık tutun.</p>`;
+}
+
+function rHostSetup() {
+  return `
+    <section class="stack">
+      <p class="eyebrow">Oda kur</p>
+      <h2>Takımının adını belirle</h2>
+      <p class="lede">Sonraki adımda arkadaşına vereceğin oda kodu çıkacak. Rakibin kendi telefonundan katılıp kendi takım adını yazacak.</p>
+    </section>
+    <div class="fields">
+      <div class="field t0"><label for="hn">Senin takımın</label>
+        <input id="hn" maxlength="18" placeholder="Takım 1" autocomplete="off" value="${esc(S.names[0])}"></div>
+    </div>
+    ${S.net.err ? `<p class="err">${esc(S.net.err)}</p>` : ""}
+    <div class="actions">
+      <button class="btn wide t0" data-act="hostCreate">Odayı oluştur</button>
+      <button class="btn ghost wide" data-act="goHome">← Geri</button>
+    </div>`;
+}
+
+function rLobby() {
+  const n = S.net;
+  return `
+    <section class="stack">
+      <p class="eyebrow">Oda · ${esc(S.names[0])}</p>
+      <h2>Arkadaşına kodu ver</h2>
+      ${n.notice ? `<p class="hint">${esc(n.notice)}</p>` : ""}
+    </section>
+    ${n.code ? `
+    <div class="roomcode" aria-label="Oda kodu">${esc(n.code)}</div>
+    <p class="hint">Rakip bu sayfayı açıp "Odaya katıl"a basacak ve kodu yazacak. Bağlantıyı paylaşırsan kod kendiliğinden dolar.</p>
+    <button class="btn wide t0" data-act="shareCode">${n.copied ? "Kopyalandı" : "Kodu paylaş"}<small>bağlantı ve kod</small></button>` : ""}
+    ${n.msg ? `<p class="net"><i></i>${esc(n.msg)} <span class="dots"><i></i><i></i><i></i></span></p>` : ""}
+    ${n.err ? `<p class="err">${esc(n.err)}</p>` : ""}
+    <button class="link" data-act="leaveRoom">← Odayı kapat</button>`;
+}
+
+function rJoin() {
+  const busy = !!S.net.msg;
+  return `
+    <section class="stack">
+      <p class="eyebrow">Çevrimiçi düello</p>
+      <h2>Odaya katıl</h2>
+      <p class="lede">Arkadaşının ekranındaki 5 karakterli oda kodunu yaz ve takımının adını belirle.</p>
+    </section>
+    <div class="fields">
+      <div class="field t1"><label for="jc">Oda kodu</label>
+        <input id="jc" class="code-in" maxlength="5" placeholder="ABCDE" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${esc(S.jc)}"></div>
+      <div class="field t1"><label for="jn">Takımının adı</label>
+        <input id="jn" maxlength="18" placeholder="Takım 2" autocomplete="off" value="${esc(S.jn)}"></div>
+    </div>
+    ${S.net.msg ? `<p class="net"><i></i>${esc(S.net.msg)} <span class="dots"><i></i><i></i><i></i></span></p>` : ""}
+    ${S.net.err ? `<p class="err">${esc(S.net.err)}</p>` : ""}
+    <div class="actions">
+      <button class="btn wide t1" data-act="joinGo" ${busy ? "disabled" : ""}>Katıl</button>
+      <button class="btn ghost wide" data-act="${busy ? "cancelJoin" : "goHome"}">${busy ? "Vazgeç" : "← Geri"}</button>
+    </div>`;
+}
+
+function rWait() {
+  return `
+    <section class="stack">
+      <p class="eyebrow">Oda ${esc(S.net.code)}</p>
+      <h2>Bir an bekle</h2>
+      <p class="lede">${esc(S.names[0])} kategori seçiyor. Seçilince oyun bu ekranda kendiliğinden başlar.</p>
+      <div class="vs"><span class="tag t0">${esc(S.names[0])}</span><i>KARŞI</i><span class="tag t1">${esc(S.names[1])}</span></div>
+    </section>
+    ${S.tour ? `<div class="panel"><p class="eyebrow">Turnuva · Tur ${S.tour.round}/${ROUNDS}</p>
+      <p><b>${esc(S.names[0])}</b> ${S.tour.wins[0]} - ${S.tour.wins[1]} <b>${esc(S.names[1])}</b></p></div>` : ""}
+    ${netTag()}
+    <button class="link" data-act="leaveRoom">← Odadan ayrıl</button>`;
+}
+
+function rBanner() {
+  const host = S.role === "host";
+  const busy = !!S.net.msg;
+  return `
+    <div class="confirm pop">
+      <p><b>${host ? "Rakibin bağlantısı koptu." : "Bağlantı koptu."}</b> ${host
+        ? `Rakip ${esc(S.net.code)} koduyla yeniden girince oyun kaldığı yerden devam eder.`
+        : (busy ? esc(S.net.msg) : "Yeniden bağlanınca oyun kaldığı yerden devam eder.")}</p>
+      ${S.net.err ? `<p class="err">${esc(S.net.err)}</p>` : ""}
+      <div class="confirm-btns" ${host ? 'style="grid-template-columns:1fr"' : ""}>
+        ${host ? "" : `<button class="btn" data-act="rejoin" ${busy ? "disabled" : ""}>Yeniden bağlan</button>`}
+        <button class="btn ghost" data-act="leaveRoom">${host ? "Odayı kapat" : "Odadan ayrıl"}</button>
+      </div>
+    </div>`;
+}
+
 function rNames() {
   return `
     <section style="display:flex;flex-direction:column;gap:12px">
@@ -466,7 +684,8 @@ function rNames() {
       <div class="field t1"><label for="n1">2. takımın adı</label>
         <input id="n1" maxlength="18" placeholder="Takım 2" autocomplete="off" value="${esc(S.names[1])}"></div>
     </div>
-    <button class="btn wide t0" data-act="toMenu">Ana menüye geç</button>`;
+    <button class="btn wide t0" data-act="toMenu">Ana menüye geç</button>
+    <button class="link" data-act="goHome">← Başlangıç ekranı</button>`;
 }
 
 function seg(label, opts) {
@@ -505,7 +724,7 @@ function rMenu() {
           { act: "setSound", v: "1", txt: "Açık", on: S.cfg.sound },
           { act: "setSound", v: "0", txt: "Kapalı", on: !S.cfg.sound }
         ])}
-        <p class="hint">${S.cfg.scope ? "Dürbün: her takım turda bir kez sıradaki parçanın adını görür." : "Dürbün kapalı. Sıradaki parça sürpriz olur."}</p>
+        <p class="hint">${S.cfg.scope ? "Dürbün: her takım turda bir kez sıradaki parçanın adını görür." + (S.online ? " Sadece kendi telefonunda görünür." : "") : "Dürbün kapalı. Sıradaki parça sürpriz olur."}</p>
       </div>`;
   }
   const cards = getCats().map(c => {
@@ -530,11 +749,12 @@ function rMenu() {
       <p class="eyebrow">Ana menü</p>
       <h2>${S.tour ? "Tur kategorisini seç" : "Ayarla ve bir kategori seç"}</h2>
       <div class="vs"><span class="tag t0">${esc(S.names[0])}</span><i>KARŞI</i><span class="tag t1">${esc(S.names[1])}</span></div>
+      ${netTag()}
     </section>
     ${top}
     <div class="cats">${cards}</div>
     ${S.tour ? "" : `<button class="btn ghost wide" data-act="customNew">+ Kendi kategorini oluştur</button>`}
-    <button class="link" data-act="toNames">← Takım adlarını değiştir</button>`;
+    ${S.online ? `<button class="link" data-act="leaveRoom">← Odayı kapat</button>` : `<button class="link" data-act="toNames">← Takım adlarını değiştir</button>`}`;
 }
 
 function rCustom() {
@@ -570,12 +790,12 @@ function teamCol(t) {
   const empty = Array.from({ length: slots - S.won[t].length }, () => `<li class="slot"><span>boş</span></li>`).join("");
   let scope = "";
   if (S.game.scope) {
-    const canUse = S.scopeLeft[t] && S.phase === "bidding" && S.idx + 1 < S.items.length && !S.peek;
+    const canUse = S.scopeLeft[t] && S.phase === "bidding" && S.idx + 1 < S.items.length && !S.peek && (!S.online || t === S.me);
     scope = `<button class="scope" data-act="scope" data-t="${t}" ${canUse ? "" : "disabled"}>${S.scopeLeft[t] ? "Dürbün" : "Dürbün kullanıldı"}</button>`;
   }
   return `
     <div class="team t${t}${on ? " on" : ""}">
-      <span class="tname">${esc(S.names[t])}</span>
+      <span class="tname">${esc(S.names[t])}${S.online && S.me === t ? '<span class="you">sen</span>' : ""}</span>
       <span class="money">$${S.budget[t]}</span>
       <span class="count">${S.won[t].length}/${slots} parça</span>
       ${scope}
@@ -586,7 +806,8 @@ function teamCol(t) {
 function rPeek() {
   if (!S.peek) return "";
   const t = S.peek.team;
-  if (!S.peek.shown) {
+  if (S.online && t !== S.me) return "";
+  if (!S.online && !S.peek.shown) {
     return `
       <div class="peek t${t} pop">
         <p><b>${esc(S.names[t])}</b> dürbünü kullanıyor. Diğer takım ekrana bakmasın, sonra Göster'e bas.</p>
@@ -608,6 +829,13 @@ function rPeek() {
 
 function rAct() {
   const t = S.acting;
+  if (S.online && t !== S.me) {
+    return `
+    <div class="act t${t}">
+      <p class="turn"><b>${esc(S.names[t])}</b> düşünüyor <span class="dots"><i></i><i></i><i></i></span></p>
+      <p class="hint">Teklif ya da pas gelince burada göreceksin. Şu anki teklif $${S.amount}.</p>
+    </div>`;
+  }
   const mb = maxBid(t);
   const btns = [1, 2, 5].map(n => {
     const nb = S.amount + n;
@@ -615,7 +843,7 @@ function rAct() {
   }).join("");
   const canRaise = S.amount + 1 <= mb;
   const hint = canRaise
-    ? `En fazla $${mb} teklif verebilirsin (boş yerler için $1'er ayrılır).`
+    ? `Bütçenin tamamını ($${mb}) harcayabilirsin. Paran biterse sonraki parçalara rakip karar verir.`
     : `Bütçen daha fazla artırmaya yetmiyor. Pas geçmen gerekiyor.`;
   const passTxt = S.leader === -1
     ? "Pas geç, rakip bedava alır"
@@ -629,11 +857,34 @@ function rAct() {
     </div>`;
 }
 
+function rDecide() {
+  const d = S.decider, o = 1 - d;
+  const broke = S.budget[0] <= 0 && S.budget[1] <= 0 ? null : (S.budget[o] <= 0 ? o : null);
+  const why = broke === null ? "İki takımın da parası bitti, sıradaki parçaya sırayla karar verilir." : `<b>${esc(S.names[broke])}</b> takımının parası bitti, teklif veremez.`;
+  if (S.online && d !== S.me) {
+    return `
+    <div class="act t${d}">
+      <p class="turn"><b>${esc(S.names[d])}</b> karar veriyor <span class="dots"><i></i><i></i><i></i></span></p>
+      <p class="hint">${why} Parçayı kendine ya da sana verecek.</p>
+    </div>`;
+  }
+  return `
+    <div class="act t${d}">
+      <p class="turn">Karar: <b>${esc(S.names[d])}</b></p>
+      <p class="hint">${why} Bu parçayı kim alsın?</p>
+      <div class="confirm-btns">
+        <button class="btn" data-act="decide" data-v="self">Kendime al<small>bedava</small></button>
+        <button class="btn ghost" data-act="decide" data-v="other">${esc(S.names[o])} alsın<small>bedava</small></button>
+      </div>
+    </div>`;
+}
+
 function rSold() {
   const s = S.sale;
   const last = S.idx === S.items.length - 1;
   const msg = s.auto
     ? "Rakibin kontenjanı dolduğu için bu parça bedava geldi."
+    : s.decided ? "Parası biten takım olduğu için rakip karar verdi, bedava geldi."
     : (s.price === 0 ? "Bedava aldı." : `${s.price} dolar ödedi.`);
   return `
     <div class="sold t${s.w} pop">
@@ -661,30 +912,38 @@ function rAuction() {
   const tourTag = S.tour ? `Tur ${S.tour.round}/${ROUNDS} · ` : "";
   return `
     <header class="bar">
-      <button class="btn ghost small" data-act="askExit">← Menüye dön</button>
+      <button class="btn ghost small" data-act="askExit">${S.online && S.role === "guest" ? "← Odadan ayrıl" : "← Menüye dön"}</button>
       <span class="eyebrow">${tourTag}${esc(S.cat.short)} · Parça ${S.idx + 1}/${S.items.length}</span>
     </header>
-    ${S.confirmExit ? `
+    ${netTag()}
+    ${S.confirmExit ? (S.online && S.role === "guest" ? `
     <div class="confirm pop">
-      <p><b>Oyundan çıkılsın mı?</b> Şu anki artırma sıfırlanır${S.tour ? " ve turnuva biter" : ""}, ana menüye dönersin.</p>
+      <p><b>Odadan ayrılınsın mı?</b> Oyun senin için biter. İstersen aynı kodla sonra tekrar girebilirsin.</p>
+      <div class="confirm-btns">
+        <button class="btn" data-act="leaveRoom">Evet, ayrıl</button>
+        <button class="btn ghost" data-act="stay">Oyuna devam et</button>
+      </div>
+    </div>` : `
+    <div class="confirm pop">
+      <p><b>Oyundan çıkılsın mı?</b> Şu anki artırma sıfırlanır${S.tour ? " ve turnuva biter" : ""}, ${S.online ? "ikiniz de ana menüye dönersiniz" : "ana menüye dönersin"}.</p>
       <div class="confirm-btns">
         <button class="btn" data-act="menu">Evet, menüye dön</button>
         <button class="btn ghost" data-act="stay">Oyuna devam et</button>
       </div>
-    </div>` : ""}
+    </div>`) : ""}
     ${rPeek()}
     <div class="teams">${teamCol(0)}${teamCol(1)}</div>
     <section class="lot">
       <h2 class="lot-name">${esc(it.name)}</h2>
       <div class="crit-list">${S.cat.crit.map(x => `<span>${esc(x)}</span>`).join("")}</div>
       <p class="lot-note">Puanlar en sonda açılır. Parçanın değerini tahmin et.</p>
-      ${sold ? "" : `
+      ${sold || S.phase === "decide" ? "" : `
       <div class="bidline${tcClass}">
         <div><small class="eyebrow">Güncel teklif</small><div class="amt">$${S.amount}</div></div>
         <div class="who"><small>${S.leader === -1 ? "Durum" : "Önde"}</small>${whoTxt}</div>
       </div>`}
     </section>
-    ${sold ? rSold() : rAct()}`;
+    ${sold ? rSold() : S.phase === "decide" ? rDecide() : rAct()}`;
 }
 
 function rReveal() {
@@ -723,12 +982,13 @@ function rReveal() {
           <p class="eyebrow">Turnuva durumu · Tur ${T.round}/${ROUNDS}</p>
           <p><b>${esc(S.names[0])}</b> ${T.wins[0]} - ${T.wins[1]} <b>${esc(S.names[1])}</b></p>
         </div>
+        ${S.online && S.role === "guest" ? guestHold("Sonraki adımı ev sahibi başlatır.") : `
         <div class="actions">
           <button class="btn wide" data-act="${lastRound ? "tourFinal" : "nextRound"}">${lastRound ? "Turnuva sonucunu gör" : `Sıradaki tur (${T.round + 1}/${ROUNDS})`}</button>
           <button class="link" data-act="quitTour">Turnuvayı bırak</button>
-        </div>`;
+        </div>`}`;
     } else {
-      tail = `
+      tail = S.online && S.role === "guest" ? guestHold("Sonraki adımı ev sahibi seçer.") : `
         <div class="actions">
           <button class="btn wide" data-act="again">Aynı kategoriyi tekrar oyna</button>
           <button class="btn ghost wide" data-act="menu">Ana menüye dön</button>
@@ -757,6 +1017,7 @@ function rReveal() {
     <section style="display:flex;flex-direction:column;gap:10px">
       <p class="eyebrow">${esc(S.cat.name)}</p>
       <h2>Puanlama</h2>
+      ${netTag()}
     </section>
     <div class="score">
       <div class="t0"><span>${esc(S.names[0])}</span><b>${run(0)}</b></div>
@@ -780,6 +1041,7 @@ function rFinal() {
     <section style="display:flex;flex-direction:column;gap:10px">
       <p class="eyebrow">Turnuva bitti</p>
       <h2>Büyük final</h2>
+      ${netTag()}
     </section>
     ${confetti()}
     <section class="verdict glow ${win === -1 ? "" : "t" + win}">
@@ -792,16 +1054,20 @@ function rFinal() {
       <p class="eyebrow">Turlar</p>
       <ul class="rounds">${rows}</ul>
     </section>
+    ${S.online && S.role === "guest" ? guestHold("Yeni oyunu ev sahibi başlatır.") : `
     <div class="actions">
       <button class="btn wide" data-act="newTour">Yeni turnuva</button>
       <button class="btn ghost wide" data-act="menu">Ana menüye dön</button>
-    </div>`;
+    </div>`}`;
 }
 
 function render(top) {
-  const f = { names: rNames, menu: rMenu, custom: rCustom, auction: rAuction, reveal: rReveal, final: rFinal }[S.screen];
-  app.innerHTML = f();
+  let f = { home: rHome, hostSetup: rHostSetup, lobby: rLobby, join: rJoin, names: rNames, menu: rMenu, custom: rCustom,
+            auction: rAuction, reveal: rReveal, final: rFinal }[S.screen];
+  if (S.online && S.role === "guest" && ["names", "menu", "custom"].includes(S.screen)) f = rWait;
+  app.innerHTML = (S.online && !S.connected ? rBanner() : "") + f();
   if (top) window.scrollTo(0, 0);
+  if (S.online && S.role === "host") broadcast();
 }
 function go(screen) { S.screen = screen; render(true); }
 
@@ -816,7 +1082,7 @@ function startAuction(catId) {
   const need = S.game.slots * 2;
   if (cat.items.length < need) return;
   S.cat = cat;
-  S.items = shuffle(cat.items.slice()).slice(0, need).map(x => ({ name: x[0], scores: x[1] || [rnd(), rnd(), rnd()] }));
+  S.items = pickFresh(cat, need).map(x => ({ name: x[0], scores: x[1] || [rnd(), rnd(), rnd()] }));
   S.idx = 0; S.budget = [S.game.budget, S.game.budget]; S.won = [[], []];
   S.step = 0; S.confirmExit = false; S.roundDone = false; S.verdict = false; S.revealToken += 1;
   S.scopeLeft = [S.game.scope, S.game.scope]; S.peek = null;
@@ -830,13 +1096,20 @@ function openItem() {
     sell(w, 0, true);
     return;
   }
-  S.phase = "bidding"; S.amount = 0; S.leader = -1; S.acting = S.idx % 2; S.sale = null;
+  S.amount = 0; S.leader = -1; S.acting = S.idx % 2; S.sale = null; S.decider = -1;
+  const broke = [S.budget[0] <= 0, S.budget[1] <= 0];
+  if (broke[0] || broke[1]) {
+    S.phase = "decide";
+    S.decider = broke[0] && broke[1] ? S.idx % 2 : (broke[0] ? 1 : 0);
+    return;
+  }
+  S.phase = "bidding";
 }
 function sell(w, price, auto) {
   const it = S.items[S.idx];
   S.budget[w] -= price;
   S.won[w].push({ name: it.name, scores: it.scores, price });
-  S.sale = { w, price, auto };
+  S.sale = { w, price, auto, decided: S.phase === "decide" };
   S.phase = "sold";
   sfx(gavel);
 }
@@ -901,12 +1174,295 @@ function saveDraft() {
   return true;
 }
 
-document.addEventListener("click", e => {
-  const b = e.target.closest("[data-act]");
-  if (!b || b.disabled) return;
-  const a = b.dataset.act;
-  const v = b.dataset.v;
-  if (a === "toMenu") {
+/* ---------- Çevrimiçi oda: telefondan telefona (WebRTC). Kendi sunucun yok ---------- */
+/* Eşleşme için sadece PeerJS'in ücretsiz herkese açık aracısı kullanılır. Oyun verisi doğrudan telefonlar arasında akar.
+   Ev sahibi oyunu yönetir (hakem), misafir sadece hamlesini gönderir ve ekranı ev sahibinden alır. */
+const PEER_PREFIX = "acikartirma-duellosu-";
+const CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+const CID = (() => {
+  try { let c = sessionStorage.getItem("dd_cid"); if (!c) { c = Math.random().toString(36).slice(2, 12); sessionStorage.setItem("dd_cid", c); } return c; }
+  catch (e) { return Math.random().toString(36).slice(2, 12); }
+})();
+const NET = { peer: null, conn: null, hb: null, lastSeen: 0, guestCid: null, joinName: "", retry: 0, retryT: null };
+const GAME_ACTS = new Set(["bid", "pass", "decide", "next", "scope", "peekClose", "reveal", "revealAll"]);
+const GUEST_LOCAL = new Set(["askExit", "stay", "toggleSound", "leaveRoom", "rejoin"]);
+
+function peerCtor() { return window.Peer || (window.peerjs && window.peerjs.Peer) || null; }
+function loadPeerJS() {
+  if (peerCtor()) { window.Peer = peerCtor(); return Promise.resolve(); }
+  const srcs = [
+    "https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js",
+    "https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js",
+    "https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js",
+    "https://unpkg.com/peerjs@1.4.7/dist/peerjs.min.js",
+    "https://cdn.jsdelivr.net/npm/peerjs@1.4.7/dist/peerjs.min.js"
+  ];
+  return new Promise((res, rej) => {
+    let i = 0;
+    const next = () => {
+      if (i >= srcs.length) return rej(new Error("peerjs"));
+      const s = document.createElement("script");
+      s.src = srcs[i++];
+      s.onload = () => { if (peerCtor()) { window.Peer = peerCtor(); res(); } else { s.remove(); next(); } };
+      s.onerror = () => { s.remove(); next(); };
+      document.head.appendChild(s);
+    };
+    next();
+  });
+}
+function newCode() {
+  let s = "";
+  for (let i = 0; i < 5; i++) s += CODE_CHARS[Math.floor(Math.random() * CODE_CHARS.length)];
+  return s;
+}
+function netSend(o) { try { if (NET.conn && NET.conn.open) NET.conn.send(o); } catch (e) { /* bağlantı yoksa sessizce geç */ } }
+function netShutdown(bye) {
+  clearInterval(NET.hb); NET.hb = null;
+  clearTimeout(NET.retryT); NET.retryT = null;
+  const conn = NET.conn, peer = NET.peer;
+  NET.conn = null; NET.peer = null; NET.guestCid = null;
+  if (bye && conn) { try { conn.send({ k: "bye" }); } catch (e) { /* yok say */ } }
+  setTimeout(() => {
+    try { if (conn) conn.close(); } catch (e) { /* yok say */ }
+    try { if (peer) peer.destroy(); } catch (e) { /* yok say */ }
+  }, bye ? 300 : 0);
+}
+function resetOnline(notice) {
+  S.online = false; S.role = null; S.me = 0; S.connected = false; S.guestIn = false;
+  S.tour = null; S.peek = null; S.confirmExit = false; S.revealToken += 1;
+  S.net = { code: "", msg: "", err: "", notice: notice || "", copied: false };
+  go("home");
+}
+function leaveRoom() { netShutdown(true); resetOnline(""); }
+
+function startHeartbeat() {
+  clearInterval(NET.hb);
+  NET.lastSeen = Date.now();
+  NET.hb = setInterval(() => {
+    netSend({ k: "ping" });
+    if (S.online && S.connected && Date.now() - NET.lastSeen > 15000) linkDown();
+  }, 4000);
+}
+function gotMsg() {
+  NET.lastSeen = Date.now();
+  if (S.online && !S.connected) { S.connected = true; render(false); }
+}
+function linkDown() {
+  if (!S.online || !S.connected) return;
+  S.connected = false;
+  render(false);
+  scheduleRetry();
+}
+function scheduleRetry() {
+  if (S.role !== "guest" || NET.retryT || NET.retry >= 3) return;
+  NET.retry += 1;
+  NET.retryT = setTimeout(() => {
+    NET.retryT = null;
+    if (S.online && !S.connected && S.role === "guest" && !S.net.msg) joinRoom(S.net.code, NET.joinName, true);
+  }, 2500);
+}
+
+/* ---- Ev sahibi ---- */
+async function hostCreate() {
+  S.names[0] = (S.names[0] || "").trim().slice(0, 18) || "Takım 1";
+  S.net = { code: "", msg: "Oda hazırlanıyor", err: "", notice: "", copied: false };
+  S.role = "host"; S.guestIn = false; S.online = false; S.connected = false;
+  go("lobby");
+  try { await loadPeerJS(); }
+  catch (e) { S.net.msg = ""; S.net.err = "Bağlantı kütüphanesi yüklenemedi. İnternetini kontrol edip tekrar dene."; render(false); return; }
+  openHostPeer(0);
+}
+function openHostPeer(tries) {
+  netShutdown(false);
+  const code = newCode();
+  const peer = new window.Peer(PEER_PREFIX + code, { debug: 1 });
+  NET.peer = peer;
+  peer.on("open", () => {
+    if (NET.peer !== peer) return;
+    S.net.code = code; S.net.msg = "Rakip bekleniyor"; S.net.err = "";
+    if (S.screen === "lobby") render(false);
+  });
+  peer.on("connection", onHostConn);
+  peer.on("disconnected", () => {
+    setTimeout(() => { try { if (NET.peer === peer && !peer.destroyed) peer.reconnect(); } catch (e) { /* yok say */ } }, 1500);
+  });
+  peer.on("error", err => {
+    if (NET.peer !== peer) return;
+    if (err.type === "unavailable-id" && tries < 4) { openHostPeer(tries + 1); return; }
+    if (S.online) return;
+    S.net.msg = "";
+    S.net.err = err.type === "network" || err.type === "server-error" || err.type === "socket-error" || err.type === "socket-closed"
+      ? "Eşleştirme servisine ulaşılamıyor. İnternetini kontrol edip odayı kapatıp yeniden kur."
+      : "Oda kurulamadı (" + err.type + "). Odayı kapatıp yeniden dene.";
+    render(false);
+  });
+}
+function onHostConn(c) {
+  c.on("data", d => onHostData(c, d));
+  c.on("close", () => { if (NET.conn === c) linkDown(); });
+  c.on("error", () => { if (NET.conn === c) linkDown(); });
+}
+function onHostData(c, d) {
+  if (!d || typeof d !== "object") return;
+  if (d.k === "hello") {
+    const alive = NET.conn && NET.conn !== c && NET.conn.open && S.connected;
+    if (alive && d.cid !== NET.guestCid) {
+      try { c.send({ k: "full" }); } catch (e) { /* yok say */ }
+      setTimeout(() => { try { c.close(); } catch (e) { /* yok say */ } }, 300);
+      return;
+    }
+    const resume = S.guestIn && d.cid === NET.guestCid;
+    if (NET.conn && NET.conn !== c) { const old = NET.conn; NET.conn = null; try { old.close(); } catch (e) { /* yok say */ } }
+    NET.conn = c; NET.guestCid = d.cid;
+    if (!resume) {
+      let nm = String(d.name || "").trim().slice(0, 18) || "Takım 2";
+      if (nm.toLowerCase() === S.names[0].toLowerCase()) nm += " 2";
+      S.names[1] = nm;
+    }
+    S.guestIn = true; S.online = true; S.me = 0; S.role = "host"; S.connected = true; S.net.notice = "";
+    startHeartbeat();
+    if (S.screen === "lobby") go("menu"); else render(false);
+    return;
+  }
+  if (c !== NET.conn) return;
+  gotMsg();
+  if (d.k === "act" && d.m && GAME_ACTS.has(d.m.a) && S.connected) act(d.m, 1);
+  else if (d.k === "bye") guestLeft();
+}
+function guestLeft() {
+  const old = NET.conn; NET.conn = null; NET.guestCid = null;
+  clearInterval(NET.hb); NET.hb = null;
+  try { if (old) old.close(); } catch (e) { /* yok say */ }
+  S.guestIn = false; S.online = false; S.connected = false;
+  S.tour = null; S.peek = null; S.confirmExit = false; S.revealToken += 1;
+  S.names[1] = "";
+  S.net.msg = "Rakip bekleniyor"; S.net.notice = "Rakip odadan ayrıldı. Aynı kodla yeni biri katılabilir.";
+  go("lobby");
+}
+function snapshotFor(team) {
+  const maskScores = x => x.scores.map((v, ci) => (S.screen === "reveal" && ci < S.step ? v : null));
+  return {
+    screen: S.screen, names: S.names, game: S.game, tour: S.tour,
+    cat: S.cat ? { id: S.cat.id, name: S.cat.name, short: S.cat.short, crit: S.cat.crit } : null,
+    items: S.items.map((x, i) => (i <= S.idx || (i === S.idx + 1 && S.peek && S.peek.team === team) ? { name: x.name } : { name: "?" })),
+    idx: S.idx, budget: S.budget,
+    won: S.won.map(w => w.map(x => ({ name: x.name, price: x.price, scores: maskScores(x) }))),
+    phase: S.phase, amount: S.amount, leader: S.leader, acting: S.acting, decider: S.decider, sale: S.sale,
+    step: S.step, scopeLeft: S.scopeLeft, peek: S.peek, verdict: S.verdict
+  };
+}
+function broadcast() { if (S.connected) netSend({ k: "state", s: snapshotFor(1) }); }
+function inviteUrl() {
+  if (!/^https?:$/.test(location.protocol)) return "";
+  try { const u = new URL(location.href); u.search = "?oda=" + S.net.code; u.hash = ""; return u.toString(); } catch (e) { return ""; }
+}
+function shareCode() {
+  const code = S.net.code, url = inviteUrl();
+  const text = "Açık Artırma Düellosu'na gel! Oda kodu: " + code;
+  const done = () => { S.net.copied = true; render(false); setTimeout(() => { S.net.copied = false; if (S.screen === "lobby") render(false); }, 2000); };
+  if (navigator.share) { navigator.share(url ? { title: "Açık Artırma Düellosu", text: text, url: url } : { text: text }).catch(() => {}); return; }
+  try { navigator.clipboard.writeText(url ? text + "\n" + url : text).then(done, () => { S.net.err = "Kopyalanamadı. Kodu elle yaz: " + code; render(false); }); }
+  catch (e) { S.net.err = "Kopyalanamadı. Kodu elle yaz: " + code; render(false); }
+}
+
+/* ---- Misafir ---- */
+function joinGo() {
+  const code = S.jc.trim().toUpperCase();
+  if (code.length !== 5) { S.net.err = "Oda kodu 5 karakterli olmalı."; render(false); return; }
+  const name = S.jn.trim().slice(0, 18) || "Takım 2";
+  S.jn = name; S.net.code = code; S.net.notice = "";
+  joinRoom(code, name, false);
+}
+function joinFail(msg) {
+  if (S.online) {
+    S.net.msg = ""; S.net.err = msg; render(false); scheduleRetry();
+  } else {
+    netShutdown(false);
+    S.role = null; S.net.msg = ""; S.net.err = msg; render(false);
+  }
+}
+async function joinRoom(code, name, resume) {
+  NET.joinName = name;
+  S.role = "guest";
+  S.net.code = code; S.net.err = ""; S.net.msg = resume ? "Yeniden bağlanılıyor" : "Bağlanılıyor";
+  render(false);
+  try { await loadPeerJS(); }
+  catch (e) { joinFail("Bağlantı kütüphanesi yüklenemedi. İnternetini kontrol et."); return; }
+  netShutdown(false);
+  const peer = new window.Peer({ debug: 1 });
+  NET.peer = peer;
+  let opened = false;
+  const timer = setTimeout(() => {
+    if (!opened && NET.peer === peer) joinFail("Bağlantı zaman aşımına uğradı. Kod doğru mu, ev sahibi odada mı?");
+  }, 20000);
+  peer.on("open", () => {
+    if (NET.peer !== peer) return;
+    const c = peer.connect(PEER_PREFIX + code, { reliable: true, serialization: "json" });
+    NET.conn = c;
+    c.on("open", () => {
+      if (NET.conn !== c) return;
+      opened = true; clearTimeout(timer);
+      c.send({ k: "hello", name: name, cid: CID });
+      startHeartbeat();
+    });
+    c.on("data", d => onGuestData(c, d));
+    c.on("close", () => {
+      if (NET.conn !== c) return;
+      if (S.online) linkDown();
+      else if (!opened) { clearTimeout(timer); joinFail("Bağlantı kurulamadı. Kodu kontrol et."); }
+      else { joinFail("Bağlantı koptu. Tekrar dene."); }
+    });
+    c.on("error", () => { if (NET.conn === c && S.online) linkDown(); });
+  });
+  peer.on("error", err => {
+    if (NET.peer !== peer) return;
+    if (S.online && S.connected) return;
+    clearTimeout(timer);
+    joinFail(err.type === "peer-unavailable" ? "Bu kodla bir oda bulunamadı. Kodu kontrol et."
+      : err.type === "network" || err.type === "server-error" || err.type === "socket-error" || err.type === "socket-closed"
+        ? "Eşleştirme servisine ulaşılamıyor. İnternetini kontrol et."
+        : "Bağlantı kurulamadı (" + err.type + ").");
+  });
+}
+function onGuestData(c, d) {
+  if (c !== NET.conn || !d || typeof d !== "object") return;
+  if (d.k === "full") { joinFail("Bu oda dolu. Başka bir oda kodu dene."); return; }
+  if (d.k === "bye") { netShutdown(false); resetOnline("Ev sahibi odayı kapattı."); return; }
+  gotMsg();
+  if (d.k === "state" && d.s) applyState(d.s);
+  else if (d.k === "sfx") { if (S.cfg.sound && SFX[d.n]) SFX[d.n](); }
+}
+function applyState(s) {
+  const prev = { screen: S.screen, idx: S.idx, step: S.step, verdict: S.verdict };
+  const keepExit = S.confirmExit && prev.screen === s.screen;
+  Object.assign(S, s);
+  S.online = true; S.role = "guest"; S.me = 1; S.connected = true; S.confirmExit = keepExit;
+  S.net.msg = ""; S.net.err = ""; NET.retry = 0;
+  const n = S.cat ? S.cat.crit.length : 0;
+  render(prev.screen !== S.screen || (S.screen === "auction" && prev.idx !== S.idx));
+  if (S.screen === "reveal" && n && ((prev.step < n && S.step >= n) || (!prev.verdict && S.verdict))) scrollToVerdict();
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState !== "visible" || !S.online) return;
+  NET.lastSeen = Date.now();
+  if (S.role === "guest" && !S.connected && !S.net.msg) joinRoom(S.net.code, NET.joinName, true);
+});
+
+/* ---------- Eylemler ---------- */
+/* who: tek telefonda null. Çevrimiçi iken hamleyi yapan takım (0 ev sahibi, 1 misafir). */
+function act(m, who) {
+  const a = m.a, v = m.v, on = who !== null;
+  if (a === "goHome") { S.net.err = ""; S.net.notice = ""; go("home"); }
+  else if (a === "goLocal") { go("names"); }
+  else if (a === "goHost") { S.net.err = ""; go("hostSetup"); }
+  else if (a === "goJoin") { S.net.err = ""; S.net.msg = ""; go("join"); }
+  else if (a === "hostCreate") { hostCreate(); }
+  else if (a === "joinGo") { joinGo(); }
+  else if (a === "cancelJoin") { netShutdown(false); S.role = null; S.net.msg = ""; S.net.err = ""; render(false); }
+  else if (a === "shareCode") { shareCode(); }
+  else if (a === "leaveRoom") { leaveRoom(); }
+  else if (a === "rejoin") { if (S.role === "guest" && !S.net.msg) { NET.retry = 0; joinRoom(S.net.code, NET.joinName, true); } }
+  else if (a === "toMenu") {
     S.names = S.names.map((n, i) => n.trim() || "Takım " + (i + 1));
     if (S.names[0].toLowerCase() === S.names[1].toLowerCase()) S.names[1] += " 2";
     go("menu");
@@ -915,7 +1471,7 @@ document.addEventListener("click", e => {
   else if (a === "setMode") { S.cfg.mode = v; render(false); }
   else if (a === "setFmt") { S.cfg.fmt = Number(v); render(false); }
   else if (a === "setScope") { S.cfg.scope = v === "1"; render(false); }
-  else if (a === "pick") { startAuction(b.dataset.id); }
+  else if (a === "pick") { startAuction(m.id); }
   else if (a === "menu") { S.confirmExit = false; S.tour = null; go("menu"); }
   else if (a === "quitTour") { S.tour = null; go("menu"); }
   else if (a === "newTour") { S.tour = null; go("menu"); }
@@ -923,22 +1479,36 @@ document.addEventListener("click", e => {
   else if (a === "stay") { S.confirmExit = false; render(false); }
   else if (a === "again") { startAuction(S.cat.id); }
   else if (a === "bid") {
-    S.peek = null;
-    S.amount += Number(b.dataset.n); S.leader = S.acting; S.acting = 1 - S.acting; render(false);
+    if (S.screen !== "auction" || S.phase !== "bidding" || (on && S.acting !== who) || m.amt !== S.amount) return;
+    if (![1, 2, 5].includes(m.n) || S.amount + m.n > maxBid(S.acting)) return;
+    if (!on) S.peek = null;
+    S.amount += m.n; S.leader = S.acting; S.acting = 1 - S.acting; render(false);
   } else if (a === "pass") {
-    S.peek = null;
+    if (S.screen !== "auction" || S.phase !== "bidding" || (on && S.acting !== who) || m.amt !== S.amount) return;
+    if (!on) S.peek = null;
     sell(1 - S.acting, S.amount, false); render(false);
+  } else if (a === "decide") {
+    if (S.screen !== "auction" || S.phase !== "decide" || (on && S.decider !== who)) return;
+    const d = S.decider;
+    sell(v === "self" ? d : 1 - d, 0, false); render(false);
   } else if (a === "next") {
+    if (S.screen !== "auction" || S.phase !== "sold" || m.idx !== S.idx) return;
     S.peek = null; S.idx += 1; openItem(); render(true);
   }
   else if (a === "scope") {
-    const t = Number(b.dataset.t);
-    S.scopeLeft[t] = false; S.peek = { team: t, shown: false }; render(false);
+    const t = m.t;
+    if (S.screen !== "auction" || !S.game.scope || !S.scopeLeft[t] || S.phase !== "bidding" || S.idx + 1 >= S.items.length || S.peek) return;
+    if (on && t !== who) return;
+    S.scopeLeft[t] = false; S.peek = { team: t, shown: on }; render(false);
   }
-  else if (a === "peekShow") { S.peek.shown = true; render(false); }
-  else if (a === "peekCancel") { S.scopeLeft[S.peek.team] = true; S.peek = null; render(false); }
-  else if (a === "peekClose") { S.peek = null; render(false); }
+  else if (a === "peekShow") { if (S.peek) { S.peek.shown = true; render(false); } }
+  else if (a === "peekCancel") { if (S.peek) { S.scopeLeft[S.peek.team] = true; S.peek = null; render(false); } }
+  else if (a === "peekClose") {
+    if (!S.peek || (on && S.peek.team !== who)) return;
+    S.peek = null; render(false);
+  }
   else if (a === "reveal") {
+    if (S.screen !== "reveal" || S.step >= S.cat.crit.length || m.step !== S.step) return;
     S.step += 1;
     const done = S.step >= S.cat.crit.length;
     if (done) { finishRound(); startVerdict(); }
@@ -946,6 +1516,7 @@ document.addEventListener("click", e => {
     if (done) scrollToVerdict();
   }
   else if (a === "revealAll") {
+    if (S.screen !== "reveal" || S.step >= S.cat.crit.length) return;
     S.step = S.cat.crit.length; finishRound(); startVerdict(); render(false); scrollToVerdict();
   }
   else if (a === "nextRound") { S.tour.round += 1; go("menu"); }
@@ -956,12 +1527,30 @@ document.addEventListener("click", e => {
   else if (a === "customCancel") { S.draftErr = ""; go("menu"); }
   else if (a === "customSave") { if (saveDraft()) go("menu"); else render(false); }
   else if (a === "delcat") {
-    S.custom = S.custom.filter(c => c.id !== b.dataset.id); saveCustom(); render(false);
+    S.custom = S.custom.filter(c => c.id !== m.id); saveCustom(); render(false);
   }
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-act]");
+  if (!b || b.disabled) return;
+  const d = b.dataset;
+  const m = { a: d.act, v: d.v, n: d.n === undefined ? undefined : Number(d.n), t: d.t === undefined ? undefined : Number(d.t),
+              id: d.id, amt: S.amount, idx: S.idx, step: S.step };
+  if (S.online) {
+    if (GAME_ACTS.has(m.a)) {
+      if (!S.connected) return;
+      if (S.role === "guest") { netSend({ k: "act", m: m }); return; }
+    } else if (S.role === "guest" && !GUEST_LOCAL.has(m.a)) return;
+  }
+  act(m, S.online ? S.me : null);
 });
 document.addEventListener("input", e => {
   const id = e.target.id;
-  if (id === "n0") S.names[0] = e.target.value;
+  if (id === "hn") S.names[0] = e.target.value;
+  else if (id === "jc") { const c = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ""); e.target.value = c; S.jc = c; }
+  else if (id === "jn") S.jn = e.target.value;
+  else if (id === "n0") S.names[0] = e.target.value;
   else if (id === "n1") S.names[1] = e.target.value;
   else if (id === "cn") S.draft.name = e.target.value;
   else if (id === "c0") S.draft.c[0] = e.target.value;
@@ -970,7 +1559,14 @@ document.addEventListener("input", e => {
   else if (id === "ci") S.draft.items = e.target.value;
 });
 
-render(false);
+(function boot() {
+  try {
+    const q = new URLSearchParams(location.search).get("oda");
+    const c = q ? q.toUpperCase().replace(/[^A-Z0-9]/g, "") : "";
+    if (c.length === 5) { S.jc = c; S.screen = "join"; }
+  } catch (e) { /* adres okunamazsa ana ekran */ }
+  render(false);
+})();
 </script>
 </body>
 </html>
