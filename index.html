@@ -177,16 +177,31 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px
 .rounds li b { font-family: var(--display); font-weight: 400; font-variant-numeric: tabular-nums; }
 .rounds li i { grid-column: 1 / -1; font-style: normal; font-size: .8rem; color: var(--muted); overflow-wrap: anywhere; }
 
-/* Çevrimiçi oda */
+/* Oyun merkezi ve Sayıyı Bilme */
 .stack { display: flex; flex-direction: column; gap: 12px; }
-.roomcode { font: 400 3.2rem/1 var(--display); letter-spacing: .16em; text-align: center; color: var(--a); background: var(--panel-2); border: 2px dashed var(--line); border-radius: 12px; padding: 18px 8px 18px calc(8px + .16em); user-select: all; -webkit-user-select: all; }
-.net { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; font: 700 .78rem/1.2 var(--cond); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-.net i { width: 9px; height: 9px; border-radius: 50%; background: #5BD18B; flex-shrink: 0; }
-.net.off i { background: var(--bad); }
-.net b { color: var(--ink); font-weight: 700; overflow-wrap: anywhere; }
-.net .link { padding: 0; margin-left: auto; font: 700 .78rem/1.2 var(--cond); letter-spacing: .1em; text-transform: uppercase; }
-.you { font: 700 .66rem/1 var(--cond); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-left: 6px; white-space: nowrap; }
-.field input.code-in { text-transform: uppercase; text-align: center; letter-spacing: .3em; font: 400 1.7rem/1.2 var(--display); }
+.gamecard { background: var(--panel); border: 1.5px solid var(--line); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.gamecard h3 { font: 400 1.35rem/1.15 var(--display); text-wrap: balance; }
+.num-in { text-align: center; letter-spacing: .3em; font: 400 1.7rem/1.2 var(--display) !important; }
+.digits { display: flex; gap: 8px; }
+.dg { flex: 1; max-width: 64px; height: 64px; border-radius: 10px; display: grid; place-items: center; font: 400 2rem/1 var(--display); background: var(--panel-2); color: var(--muted); border: 2px solid var(--line); }
+.dg.on { background: var(--tc); color: var(--on-team); border-color: var(--tc); }
+.nboard { background: var(--panel); border-radius: 14px; padding: 14px; border-left: 8px solid var(--tc); display: flex; flex-direction: column; gap: 10px; }
+.nboard.on { background: var(--panel-2); box-shadow: 0 0 0 2px var(--tc); }
+.nboard h3 { font: 400 1.1rem/1.2 var(--display); color: var(--tc); overflow-wrap: anywhere; }
+.hist { display: flex; flex-direction: column; }
+.hist li { display: flex; gap: 8px; padding: 6px 0; border-top: 1px solid var(--line); }
+.gd { font: 400 1.35rem/1 var(--display); color: #54648A; width: 1.1em; text-align: center; font-variant-numeric: tabular-nums; }
+.gd.hit { color: var(--tc); }
+.secrets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.secrets div { background: var(--bg); border-radius: 10px; padding: 10px; border-top: 5px solid var(--tc); display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.secrets span { font-size: .85rem; overflow-wrap: anywhere; }
+.secrets b { font: 400 1.7rem/1 var(--display); letter-spacing: .08em; color: var(--tc); }
+
+/* Takma adlar */
+.nicks { display: flex; flex-direction: column; gap: 8px; border-top: 1.5px dashed var(--line); padding-top: 12px; margin-top: 4px; }
+.nick-row { display: flex; flex-direction: column; gap: 2px; padding-left: 10px; border-left: 5px solid var(--tc); }
+.nick-row b { font: 400 1.15rem/1.2 var(--display); color: var(--tc); }
+.nick-row span { font-size: .88rem; color: var(--muted); overflow-wrap: anywhere; }
 
 /* Tokmak, final ve konfeti */
 .sold-top { display: flex; align-items: center; gap: 14px; }
@@ -389,17 +404,17 @@ const CATS = [
     ["Rivaldo", [10, 7, 9]], ["Eric Cantona", [9, 6, 8]], ["Metin Oktay", [7, 7, 10]], ["Hakan Çalhanoğlu", [9, 6, 7]],
     ["Burak Yılmaz", [8, 6, 9]], ["Emre Belözoğlu", [9, 6, 6]], ["Sergio Ramos", [6, 7, 5]], ["Arjen Robben", [9, 10, 8]]
   ]},
-  { id: "komedyen", name: "En İyi Komedyenler", short: "Komedyenler", crit: ["Espri", "Sahne", "Şöhret"], items: [
+  { id: "komedyen", name: "En İyi Türk Komedyenleri", short: "Türk Komedyenler", crit: ["Espri", "Sahne", "Şöhret"], items: [
     ["Cem Yılmaz", [10, 10, 10]], ["Ata Demirer", [9, 9, 8]], ["Şahan Gökbakar", [8, 8, 9]], ["Yılmaz Erdoğan", [9, 9, 10]],
     ["Kemal Sunal", [10, 9, 10]], ["Münir Özkul", [10, 9, 9]], ["Adile Naşit", [10, 9, 10]], ["Ali Poyrazoğlu", [8, 8, 7]],
-    ["Charlie Chaplin", [9, 10, 10]], ["Jim Carrey", [8, 10, 10]], ["Eddie Murphy", [9, 9, 10]], ["Kevin Hart", [8, 9, 9]],
-    ["Robin Williams", [10, 10, 10]], ["Dave Chappelle", [10, 9, 9]], ["Rowan Atkinson", [8, 10, 10]], ["Louis de Funès", [9, 10, 9]],
-    ["Trevor Noah", [8, 8, 8]], ["Ricky Gervais", [9, 8, 8]], ["Tolga Çevik", [7, 8, 7]], ["Beyazıt Öztürk", [7, 8, 8]],
-    ["Şener Şen", [10, 10, 10]], ["Metin Akpınar", [9, 9, 8]], ["Zeki Alasya", [9, 9, 9]], ["Gülse Birsel", [8, 8, 8]],
-    ["Demet Akbağ", [9, 9, 8]], ["Okan Bayülgen", [8, 8, 8]], ["Engin Günaydın", [8, 8, 8]], ["Rasim Öztekin", [7, 8, 7]],
-    ["Hasan Can Kaya", [8, 8, 8]], ["Gupse Özay", [8, 8, 8]], ["Mike Myers", [8, 9, 9]], ["Adam Sandler", [7, 8, 10]],
-    ["Will Ferrell", [8, 9, 9]], ["Steve Carell", [8, 9, 9]], ["Jerry Seinfeld", [10, 9, 10]], ["John Cleese", [10, 9, 9]],
-    ["Bill Murray", [9, 8, 10]], ["Jack Black", [8, 9, 9]], ["Ben Stiller", [7, 8, 9]], ["Ryan Reynolds", [8, 8, 10]]
+    ["Tolga Çevik", [7, 8, 7]], ["Beyazıt Öztürk", [7, 8, 8]], ["Şener Şen", [10, 10, 10]], ["Metin Akpınar", [9, 9, 8]],
+    ["Zeki Alasya", [9, 9, 9]], ["Gülse Birsel", [8, 8, 8]], ["Demet Akbağ", [9, 9, 8]], ["Okan Bayülgen", [8, 8, 8]],
+    ["Engin Günaydın", [8, 8, 8]], ["Rasim Öztekin", [7, 8, 7]], ["Hasan Can Kaya", [8, 8, 8]], ["Gupse Özay", [8, 8, 8]],
+    ["Sadri Alışık", [9, 9, 10]], ["Hulusi Kentmen", [8, 8, 8]], ["Ayşen Gruda", [9, 9, 9]], ["Halit Akçatepe", [9, 9, 9]],
+    ["Levent Kırca", [9, 9, 9]], ["Ferhan Şensoy", [10, 10, 9]], ["Müjdat Gezen", [9, 10, 9]], ["Ahmet Kural", [8, 8, 9]],
+    ["Murat Cemcir", [8, 8, 9]], ["Cem Davran", [7, 8, 7]], ["Şükrü Özyıldız", [8, 8, 8]], ["Cezmi Baskın", [8, 9, 7]],
+    ["Yiğit Özşener", [8, 8, 8]], ["Bican Günalan", [8, 8, 7]], ["Seyfi Dursunoğlu", [8, 8, 8]], ["Ersin Korkut", [8, 8, 8]],
+    ["Behzat Uygur", [8, 9, 8]], ["Gazanfer Özcan", [8, 8, 7]], ["Altan Erkekli", [8, 9, 8]], ["Erdal Özyağcılar", [7, 8, 7]]
   ]},
   { id: "film", name: "En İyi Türk Filmleri", short: "Türk Filmleri", crit: ["Hikaye", "Oyunculuk", "Unutulmazlık"], items: [
     ["Hababam Sınıfı", [8, 9, 10]], ["Eşkıya", [9, 10, 10]], ["G.O.R.A.", [8, 8, 9]], ["A.R.O.G", [8, 8, 9]],
@@ -467,11 +482,7 @@ function fanfare() {
   [[523, 0], [659, 0.14], [784, 0.28], [1047, 0.42]].forEach(p => tone(p[0], p[1], 0.5, "triangle", 0.25));
   tone(1047, 0.6, 0.9, "triangle", 0.3); tone(784, 0.6, 0.9, "sine", 0.15); tone(659, 0.6, 0.9, "sine", 0.15);
 }
-const SFX = { gavel, drumroll, fanfare };
-function sfx(fn) {
-  if (S.cfg.sound) fn();
-  if (S.online && S.role === "host" && S.connected) netSend({ k: "sfx", n: fn.name });
-}
+function sfx(fn) { if (S.cfg.sound) fn(); }
 
 function loadCustom() {
   try {
@@ -512,9 +523,7 @@ function pickFresh(cat, need) {
 }
 
 const S = {
-  screen: "home", names: ["", ""],
-  decider: -1, online: false, role: null, me: 0, connected: false, guestIn: false,
-  net: { code: "", msg: "", err: "", notice: "", copied: false }, jc: "", jn: "",
+  screen: "hub", names: ["", ""], decider: -1, n: null, nDraft: { a: "", b: "", g: "" }, nErr: "",
   cfg: { mode: "single", fmt: 0, scope: true, sound: true },
   game: { slots: 5, budget: 20, scope: true },
   tour: null, cat: null, items: [], idx: 0,
@@ -544,6 +553,19 @@ function maxBid(t) {
 function critTotal(t, ci) {
   return S.won[t].reduce((s, x) => s + x.scores[ci], 0);
 }
+/* Oyun sonunda oynayış tarzına göre takma ad */
+function nickname(t) {
+  const B = S.game.budget, won = S.won[t], left = S.budget[t];
+  const prices = won.map(x => x.price), n = prices.length || 1;
+  const free = prices.filter(p => p === 0).length, cheap = prices.filter(p => p <= 1).length, max = Math.max(0, ...prices);
+  if (free >= 3) return ["Bedavacı", `${free} parçayı bedavaya getirdi.`];
+  if (max >= B * 0.5) return ["Kumarbaz", `Tek parçaya $${max} yatırdı, bütçenin yarısından fazlası.`];
+  if (max >= B * 0.3) return ["Cömert Baba", `Bir parçaya $${max} verdi, pahalıya almaktan çekinmedi.`];
+  if (cheap >= Math.ceil(n / 2)) return ["Pazarlıkçı", `Parçaların ${cheap} tanesini en fazla 1 dolara kopardı.`];
+  if (left >= B * 0.35) return ["Kumbaracı", `Paranın $${left} kadarını harcamadan bıraktı.`];
+  if (left === 0) return ["Son Kuruşçu", "Bütçesinin son kuruşuna kadar harcadı."];
+  return ["Usta Tüccar", "Ne cimri ne savurgan, dengeli harcadı."];
+}
 function outcome() {
   const c = S.cat.crit;
   const tot = [0, 1].map(t => c.reduce((s, _, ci) => s + critTotal(t, ci), 0));
@@ -554,115 +576,126 @@ function outcome() {
 }
 
 /* ---------- Ekranlar ---------- */
-function netTag() {
-  if (!S.online) return "";
-  return `<p class="net ${S.connected ? "" : "off"}"><i></i>Çevrimiçi · Sen: <b>${esc(S.names[S.me])}</b> · Oda ${esc(S.net.code)}<button class="link" data-act="toggleSound">Ses ${S.cfg.sound ? "açık" : "kapalı"}</button></p>`;
-}
-function guestHold(txt) {
-  return `<div class="panel"><p class="hint">${txt}</p><button class="link" data-act="leaveRoom">← Odadan ayrıl</button></div>`;
-}
-
-function rHome() {
+function rHub() {
   return `
     <section class="stack">
-      <p class="eyebrow">İki takım · bütçeni akıllı harca</p>
-      <h1>Açık Artırma Düellosu</h1>
-      <p class="lede">Karşılıklı artırın, parçaları kapın. Hangi takımın seçimi daha iyi, puanlayıp oyun karar verir.</p>
-      ${S.net.notice ? `<p class="err">${esc(S.net.notice)}</p>` : ""}
+      <p class="eyebrow">İki takım · tek telefon</p>
+      <h1>Düello Salonu</h1>
+      <p class="lede">Bir oyun seç ve rakibine meydan oku.</p>
     </section>
-    <div class="actions">
-      <button class="btn wide t1" data-act="goHost">Oda kur<small>farklı telefonlardan düello</small></button>
-      <button class="btn wide t0" data-act="goJoin">Odaya katıl<small>arkadaşının oda kodunu gir</small></button>
-      <button class="btn ghost wide" data-act="goLocal">Aynı telefonda oyna<small>iki takım tek ekranda</small></button>
-    </div>
-    ${/^https?:$/.test(location.protocol) ? "" : `<p class="err">Çevrimiçi mod için oyunu bir web adresinden aç (örneğin GitHub Pages). Dosyayı doğrudan açarsan oda kurulamaz.</p>`}
-    <p class="hint">Oda kurunca 5 karakterli bir kod çıkar. Rakibin kendi telefonundan bu kodla katılır. İkiniz de interneti açık tutun.</p>`;
-}
-
-function rHostSetup() {
-  return `
-    <section class="stack">
-      <p class="eyebrow">Oda kur</p>
-      <h2>Takımının adını belirle</h2>
-      <p class="lede">Sonraki adımda arkadaşına vereceğin oda kodu çıkacak. Rakibin kendi telefonundan katılıp kendi takım adını yazacak.</p>
-    </section>
-    <div class="fields">
-      <div class="field t0"><label for="hn">Senin takımın</label>
-        <input id="hn" maxlength="18" placeholder="Takım 1" autocomplete="off" value="${esc(S.names[0])}"></div>
-    </div>
-    ${S.net.err ? `<p class="err">${esc(S.net.err)}</p>` : ""}
-    <div class="actions">
-      <button class="btn wide t0" data-act="hostCreate">Odayı oluştur</button>
-      <button class="btn ghost wide" data-act="goHome">← Geri</button>
-    </div>`;
-}
-
-function rLobby() {
-  const n = S.net;
-  return `
-    <section class="stack">
-      <p class="eyebrow">Oda · ${esc(S.names[0])}</p>
-      <h2>Arkadaşına kodu ver</h2>
-      ${n.notice ? `<p class="hint">${esc(n.notice)}</p>` : ""}
-    </section>
-    ${n.code ? `
-    <div class="roomcode" aria-label="Oda kodu">${esc(n.code)}</div>
-    <p class="hint">Rakip bu sayfayı açıp "Odaya katıl"a basacak ve kodu yazacak. Bağlantıyı paylaşırsan kod kendiliğinden dolar.</p>
-    <button class="btn wide t0" data-act="shareCode">${n.copied ? "Kopyalandı" : "Kodu paylaş"}<small>bağlantı ve kod</small></button>` : ""}
-    ${n.msg ? `<p class="net"><i></i>${esc(n.msg)} <span class="dots"><i></i><i></i><i></i></span></p>` : ""}
-    ${n.err ? `<p class="err">${esc(n.err)}</p>` : ""}
-    <button class="link" data-act="leaveRoom">← Odayı kapat</button>`;
-}
-
-function rJoin() {
-  const busy = !!S.net.msg;
-  return `
-    <section class="stack">
-      <p class="eyebrow">Çevrimiçi düello</p>
-      <h2>Odaya katıl</h2>
-      <p class="lede">Arkadaşının ekranındaki 5 karakterli oda kodunu yaz ve takımının adını belirle.</p>
-    </section>
-    <div class="fields">
-      <div class="field t1"><label for="jc">Oda kodu</label>
-        <input id="jc" class="code-in" maxlength="5" placeholder="ABCDE" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${esc(S.jc)}"></div>
-      <div class="field t1"><label for="jn">Takımının adı</label>
-        <input id="jn" maxlength="18" placeholder="Takım 2" autocomplete="off" value="${esc(S.jn)}"></div>
-    </div>
-    ${S.net.msg ? `<p class="net"><i></i>${esc(S.net.msg)} <span class="dots"><i></i><i></i><i></i></span></p>` : ""}
-    ${S.net.err ? `<p class="err">${esc(S.net.err)}</p>` : ""}
-    <div class="actions">
-      <button class="btn wide t1" data-act="joinGo" ${busy ? "disabled" : ""}>Katıl</button>
-      <button class="btn ghost wide" data-act="${busy ? "cancelJoin" : "goHome"}">${busy ? "Vazgeç" : "← Geri"}</button>
-    </div>`;
-}
-
-function rWait() {
-  return `
-    <section class="stack">
-      <p class="eyebrow">Oda ${esc(S.net.code)}</p>
-      <h2>Bir an bekle</h2>
-      <p class="lede">${esc(S.names[0])} kategori seçiyor. Seçilince oyun bu ekranda kendiliğinden başlar.</p>
-      <div class="vs"><span class="tag t0">${esc(S.names[0])}</span><i>KARŞI</i><span class="tag t1">${esc(S.names[1])}</span></div>
-    </section>
-    ${S.tour ? `<div class="panel"><p class="eyebrow">Turnuva · Tur ${S.tour.round}/${ROUNDS}</p>
-      <p><b>${esc(S.names[0])}</b> ${S.tour.wins[0]} - ${S.tour.wins[1]} <b>${esc(S.names[1])}</b></p></div>` : ""}
-    ${netTag()}
-    <button class="link" data-act="leaveRoom">← Odadan ayrıl</button>`;
-}
-
-function rBanner() {
-  const host = S.role === "host";
-  const busy = !!S.net.msg;
-  return `
-    <div class="confirm pop">
-      <p><b>${host ? "Rakibin bağlantısı koptu." : "Bağlantı koptu."}</b> ${host
-        ? `Rakip ${esc(S.net.code)} koduyla yeniden girince oyun kaldığı yerden devam eder.`
-        : (busy ? esc(S.net.msg) : "Yeniden bağlanınca oyun kaldığı yerden devam eder.")}</p>
-      ${S.net.err ? `<p class="err">${esc(S.net.err)}</p>` : ""}
-      <div class="confirm-btns" ${host ? 'style="grid-template-columns:1fr"' : ""}>
-        ${host ? "" : `<button class="btn" data-act="rejoin" ${busy ? "disabled" : ""}>Yeniden bağlan</button>`}
-        <button class="btn ghost" data-act="leaveRoom">${host ? "Odayı kapat" : "Odadan ayrıl"}</button>
+    <div class="cats">
+      <div class="gamecard">
+        <h3>Açık Artırma Düellosu</h3>
+        <p class="hint">Bütçeni akıllı harca, en iyi parçaları kap. Hangi takımın seçimi daha iyi, oyun puanlayıp karar verir.</p>
+        <button class="btn wide t0" data-act="goAuction">Giriş</button>
       </div>
+      <div class="gamecard">
+        <h3>Sayıyı Bilme Oyunu</h3>
+        <p class="hint">Her takım gizli bir sayı yazar. Rakibin sayısını tahmin edip basamakları açarak önce bulmaya çalışın.</p>
+        <button class="btn wide t1" data-act="goNumber">Giriş</button>
+      </div>
+    </div>`;
+}
+
+function rNNames() {
+  return `
+    <section class="stack">
+      <p class="eyebrow">Sayıyı Bilme Oyunu</p>
+      <h1>Sayıyı Bil</h1>
+      <p class="lede">Her takım 1000 ile 9999 arasında 4 basamaklı gizli bir sayı yazar. Sırayla rakibin sayısını tahmin edersiniz. Doğru basamaktaki rakamlar açılır, yanlış tahminler listede kalır. Sayıyı bulan kazanır. İlk oynayan bulursa rakibe son bir hak verilir, ikisi de bulursa berabere biter.</p>
+    </section>
+    <div class="fields">
+      <div class="field t0"><label for="n0">1. takımın adı</label>
+        <input id="n0" maxlength="18" placeholder="Takım 1" autocomplete="off" value="${esc(S.names[0])}"></div>
+      <div class="field t1"><label for="n1">2. takımın adı</label>
+        <input id="n1" maxlength="18" placeholder="Takım 2" autocomplete="off" value="${esc(S.names[1])}"></div>
+    </div>
+    <button class="btn wide t0" data-act="nStart">Oyunu başlat</button>
+    <button class="link" data-act="goHub">← Oyunlara dön</button>`;
+}
+
+function rNSecret() {
+  const N = S.n, t = N.who, d = S.nDraft;
+  return `
+    <section class="stack">
+      <p class="eyebrow">Sayıyı Bilme · Gizli sayı ${t + 1}/2</p>
+      <h2>${esc(S.names[t])}, sayını yaz</h2>
+      <p class="lede">1000 ile 9999 arasında 4 basamaklı bir sayı seç. Rakip ekrana bakmasın. Yazdıkların gizli görünür.</p>
+    </section>
+    <div class="fields">
+      <div class="field t${t}"><label for="ns">Gizli sayın</label>
+        <input id="ns" class="num-in" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" value="${esc(d.a)}"></div>
+      <div class="field t${t}"><label for="nc">Tekrar yaz</label>
+        <input id="nc" class="num-in" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" value="${esc(d.b)}"></div>
+    </div>
+    ${S.nErr ? `<p class="err">${esc(S.nErr)}</p>` : ""}
+    <button class="btn wide t${t}" data-act="nSecret">${t === 0 ? "Kaydet, telefonu rakibe ver" : "Kaydet ve oyunu başlat"}</button>`;
+}
+
+function nBoard(t) {
+  const N = S.n, opp = 1 - t, sec = N.secrets[opp];
+  const digs = [0, 1, 2, 3].map(i => `<span class="dg ${N.known[t][i] ? "on" : ""}">${N.known[t][i] ? sec[i] : "•"}</span>`).join("");
+  const list = N.guesses[t].slice().reverse().map(g =>
+    `<li>${[...g.v].map((ch, i) => `<span class="gd ${g.hit[i] ? "hit" : ""}">${ch}</span>`).join("")}</li>`).join("");
+  return `
+    <section class="nboard t${t}${!N.over && N.turn === t ? " on" : ""}">
+      <h3>${esc(S.names[t])} → ${esc(S.names[opp])}</h3>
+      <div class="digits t${t}">${digs}</div>
+      ${list ? `<p class="eyebrow">Denenenler (${N.guesses[t].length})</p><ul class="hist">${list}</ul>` : `<p class="hint">Henüz tahmin yok.</p>`}
+    </section>`;
+}
+
+function rNPlay() {
+  const N = S.n, t = N.turn, opp = 1 - t, second = 1 - N.first;
+  const last = N.solved[N.first] && t === second;
+  return `
+    <header class="bar">
+      <button class="btn ghost small" data-act="askExit">← Oyunlara dön</button>
+      <span class="eyebrow">Sayıyı Bilme · Tur ${N.round}</span>
+    </header>
+    ${S.confirmExit ? `
+    <div class="confirm pop">
+      <p><b>Oyundan çıkılsın mı?</b> Bu oyun biter, gizli sayılar silinir.</p>
+      <div class="confirm-btns">
+        <button class="btn" data-act="goHub">Evet, çık</button>
+        <button class="btn ghost" data-act="stay">Oyuna devam et</button>
+      </div>
+    </div>` : ""}
+    <div class="act t${t}">
+      <p class="turn">Sıra: <b>${esc(S.names[t])}</b></p>
+      <p class="hint">${esc(S.names[opp])} takımının 4 basamaklı sayısını tahmin et.${last ? " Rakip sayını buldu, bu senin son hakkın." : ""}</p>
+      <div class="field t${t}"><label for="ng">Tahminin</label>
+        <input id="ng" class="num-in" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="1000-9999" value="${esc(S.nDraft.g)}"></div>
+      ${S.nErr ? `<p class="err">${esc(S.nErr)}</p>` : ""}
+      <button class="btn wide t${t}" data-act="nGuess">Tahmin et</button>
+    </div>
+    ${nBoard(0)}${nBoard(1)}`;
+}
+
+function rNEnd() {
+  const N = S.n, w = N.winner;
+  const line = t => `<p><b>${esc(S.names[t])}</b>: ${N.solved[t] ? `${esc(S.names[1 - t])} takımının sayısını ${N.guesses[t].length} tahminde buldu.` : `${esc(S.names[1 - t])} takımının sayısını bulamadı.`}</p>`;
+  return `
+    <section class="stack">
+      <p class="eyebrow">Sayıyı Bilme · Tur ${N.round}</p>
+      <h2>Oyun bitti</h2>
+    </section>
+    ${confetti()}
+    <section class="verdict glow ${w === -1 ? "" : "t" + w}">
+      <p class="eyebrow">Oyunun kararı</p>
+      ${w === -1 ? `<h2>Berabere</h2>` : `<p class="winlabel">Kazanan</p><h2 class="winname">${winName(S.names[w])}</h2>`}
+      ${line(0)}${line(1)}
+    </section>
+    <section class="panel">
+      <p class="eyebrow">Gizli sayılar</p>
+      <div class="secrets">
+        <div class="t0"><span>${esc(S.names[0])}</span><b>${esc(N.secrets[0])}</b></div>
+        <div class="t1"><span>${esc(S.names[1])}</span><b>${esc(N.secrets[1])}</b></div>
+      </div>
+    </section>
+    <div class="actions">
+      <button class="btn wide" data-act="nAgain">Tekrar oyna</button>
+      <button class="btn ghost wide" data-act="goHub">Oyunlara dön</button>
     </div>`;
 }
 
@@ -685,7 +718,7 @@ function rNames() {
         <input id="n1" maxlength="18" placeholder="Takım 2" autocomplete="off" value="${esc(S.names[1])}"></div>
     </div>
     <button class="btn wide t0" data-act="toMenu">Ana menüye geç</button>
-    <button class="link" data-act="goHome">← Başlangıç ekranı</button>`;
+    <button class="link" data-act="goHub">← Oyunlara dön</button>`;
 }
 
 function seg(label, opts) {
@@ -724,7 +757,7 @@ function rMenu() {
           { act: "setSound", v: "1", txt: "Açık", on: S.cfg.sound },
           { act: "setSound", v: "0", txt: "Kapalı", on: !S.cfg.sound }
         ])}
-        <p class="hint">${S.cfg.scope ? "Dürbün: her takım turda bir kez sıradaki parçanın adını görür." + (S.online ? " Sadece kendi telefonunda görünür." : "") : "Dürbün kapalı. Sıradaki parça sürpriz olur."}</p>
+        <p class="hint">${S.cfg.scope ? "Dürbün: her takım turda bir kez sıradaki parçanın adını görür." : "Dürbün kapalı. Sıradaki parça sürpriz olur."}</p>
       </div>`;
   }
   const cards = getCats().map(c => {
@@ -749,12 +782,12 @@ function rMenu() {
       <p class="eyebrow">Ana menü</p>
       <h2>${S.tour ? "Tur kategorisini seç" : "Ayarla ve bir kategori seç"}</h2>
       <div class="vs"><span class="tag t0">${esc(S.names[0])}</span><i>KARŞI</i><span class="tag t1">${esc(S.names[1])}</span></div>
-      ${netTag()}
     </section>
     ${top}
     <div class="cats">${cards}</div>
     ${S.tour ? "" : `<button class="btn ghost wide" data-act="customNew">+ Kendi kategorini oluştur</button>`}
-    ${S.online ? `<button class="link" data-act="leaveRoom">← Odayı kapat</button>` : `<button class="link" data-act="toNames">← Takım adlarını değiştir</button>`}`;
+    <button class="link" data-act="toNames">← Takım adlarını değiştir</button>
+    ${S.tour ? "" : `<button class="link" data-act="goHub">← Oyunlara dön</button>`}`;
 }
 
 function rCustom() {
@@ -790,12 +823,12 @@ function teamCol(t) {
   const empty = Array.from({ length: slots - S.won[t].length }, () => `<li class="slot"><span>boş</span></li>`).join("");
   let scope = "";
   if (S.game.scope) {
-    const canUse = S.scopeLeft[t] && S.phase === "bidding" && S.idx + 1 < S.items.length && !S.peek && (!S.online || t === S.me);
+    const canUse = S.scopeLeft[t] && S.phase === "bidding" && S.idx + 1 < S.items.length && !S.peek;
     scope = `<button class="scope" data-act="scope" data-t="${t}" ${canUse ? "" : "disabled"}>${S.scopeLeft[t] ? "Dürbün" : "Dürbün kullanıldı"}</button>`;
   }
   return `
     <div class="team t${t}${on ? " on" : ""}">
-      <span class="tname">${esc(S.names[t])}${S.online && S.me === t ? '<span class="you">sen</span>' : ""}</span>
+      <span class="tname">${esc(S.names[t])}</span>
       <span class="money">$${S.budget[t]}</span>
       <span class="count">${S.won[t].length}/${slots} parça</span>
       ${scope}
@@ -806,8 +839,7 @@ function teamCol(t) {
 function rPeek() {
   if (!S.peek) return "";
   const t = S.peek.team;
-  if (S.online && t !== S.me) return "";
-  if (!S.online && !S.peek.shown) {
+  if (!S.peek.shown) {
     return `
       <div class="peek t${t} pop">
         <p><b>${esc(S.names[t])}</b> dürbünü kullanıyor. Diğer takım ekrana bakmasın, sonra Göster'e bas.</p>
@@ -829,13 +861,6 @@ function rPeek() {
 
 function rAct() {
   const t = S.acting;
-  if (S.online && t !== S.me) {
-    return `
-    <div class="act t${t}">
-      <p class="turn"><b>${esc(S.names[t])}</b> düşünüyor <span class="dots"><i></i><i></i><i></i></span></p>
-      <p class="hint">Teklif ya da pas gelince burada göreceksin. Şu anki teklif $${S.amount}.</p>
-    </div>`;
-  }
   const mb = maxBid(t);
   const btns = [1, 2, 5].map(n => {
     const nb = S.amount + n;
@@ -861,13 +886,6 @@ function rDecide() {
   const d = S.decider, o = 1 - d;
   const broke = S.budget[0] <= 0 && S.budget[1] <= 0 ? null : (S.budget[o] <= 0 ? o : null);
   const why = broke === null ? "İki takımın da parası bitti, sıradaki parçaya sırayla karar verilir." : `<b>${esc(S.names[broke])}</b> takımının parası bitti, teklif veremez.`;
-  if (S.online && d !== S.me) {
-    return `
-    <div class="act t${d}">
-      <p class="turn"><b>${esc(S.names[d])}</b> karar veriyor <span class="dots"><i></i><i></i><i></i></span></p>
-      <p class="hint">${why} Parçayı kendine ya da sana verecek.</p>
-    </div>`;
-  }
   return `
     <div class="act t${d}">
       <p class="turn">Karar: <b>${esc(S.names[d])}</b></p>
@@ -912,25 +930,17 @@ function rAuction() {
   const tourTag = S.tour ? `Tur ${S.tour.round}/${ROUNDS} · ` : "";
   return `
     <header class="bar">
-      <button class="btn ghost small" data-act="askExit">${S.online && S.role === "guest" ? "← Odadan ayrıl" : "← Menüye dön"}</button>
+      <button class="btn ghost small" data-act="askExit">← Menüye dön</button>
       <span class="eyebrow">${tourTag}${esc(S.cat.short)} · Parça ${S.idx + 1}/${S.items.length}</span>
     </header>
-    ${netTag()}
-    ${S.confirmExit ? (S.online && S.role === "guest" ? `
+    ${S.confirmExit ? `
     <div class="confirm pop">
-      <p><b>Odadan ayrılınsın mı?</b> Oyun senin için biter. İstersen aynı kodla sonra tekrar girebilirsin.</p>
-      <div class="confirm-btns">
-        <button class="btn" data-act="leaveRoom">Evet, ayrıl</button>
-        <button class="btn ghost" data-act="stay">Oyuna devam et</button>
-      </div>
-    </div>` : `
-    <div class="confirm pop">
-      <p><b>Oyundan çıkılsın mı?</b> Şu anki artırma sıfırlanır${S.tour ? " ve turnuva biter" : ""}, ${S.online ? "ikiniz de ana menüye dönersiniz" : "ana menüye dönersin"}.</p>
+      <p><b>Oyundan çıkılsın mı?</b> Şu anki artırma sıfırlanır${S.tour ? " ve turnuva biter" : ""}, ana menüye dönersin.</p>
       <div class="confirm-btns">
         <button class="btn" data-act="menu">Evet, menüye dön</button>
         <button class="btn ghost" data-act="stay">Oyuna devam et</button>
       </div>
-    </div>`) : ""}
+    </div>` : ""}
     ${rPeek()}
     <div class="teams">${teamCol(0)}${teamCol(1)}</div>
     <section class="lot">
@@ -982,13 +992,12 @@ function rReveal() {
           <p class="eyebrow">Turnuva durumu · Tur ${T.round}/${ROUNDS}</p>
           <p><b>${esc(S.names[0])}</b> ${T.wins[0]} - ${T.wins[1]} <b>${esc(S.names[1])}</b></p>
         </div>
-        ${S.online && S.role === "guest" ? guestHold("Sonraki adımı ev sahibi başlatır.") : `
         <div class="actions">
           <button class="btn wide" data-act="${lastRound ? "tourFinal" : "nextRound"}">${lastRound ? "Turnuva sonucunu gör" : `Sıradaki tur (${T.round + 1}/${ROUNDS})`}</button>
           <button class="link" data-act="quitTour">Turnuvayı bırak</button>
-        </div>`}`;
+        </div>`;
     } else {
-      tail = S.online && S.role === "guest" ? guestHold("Sonraki adımı ev sahibi seçer.") : `
+      tail = `
         <div class="actions">
           <button class="btn wide" data-act="again">Aynı kategoriyi tekrar oyna</button>
           <button class="btn ghost wide" data-act="menu">Ana menüye dön</button>
@@ -1009,6 +1018,10 @@ function rReveal() {
           <p>Toplam puan: ${o.tot[0]} - ${o.tot[1]}</p>
           ${o.why ? `<p class="hint">${o.why}</p>` : ""}
           <div class="crit-wins">${wins}</div>
+          <div class="nicks">
+            <p class="eyebrow">Takma adlar</p>
+            ${[0, 1].map(t => { const nk = nickname(t); return `<div class="nick-row t${t}"><b>${esc(S.names[t])}: ${esc(nk[0])}</b><span>${esc(nk[1])}</span></div>`; }).join("")}
+          </div>
         </section>
         ${tail}`;
     }
@@ -1017,7 +1030,6 @@ function rReveal() {
     <section style="display:flex;flex-direction:column;gap:10px">
       <p class="eyebrow">${esc(S.cat.name)}</p>
       <h2>Puanlama</h2>
-      ${netTag()}
     </section>
     <div class="score">
       <div class="t0"><span>${esc(S.names[0])}</span><b>${run(0)}</b></div>
@@ -1041,7 +1053,6 @@ function rFinal() {
     <section style="display:flex;flex-direction:column;gap:10px">
       <p class="eyebrow">Turnuva bitti</p>
       <h2>Büyük final</h2>
-      ${netTag()}
     </section>
     ${confetti()}
     <section class="verdict glow ${win === -1 ? "" : "t" + win}">
@@ -1054,20 +1065,16 @@ function rFinal() {
       <p class="eyebrow">Turlar</p>
       <ul class="rounds">${rows}</ul>
     </section>
-    ${S.online && S.role === "guest" ? guestHold("Yeni oyunu ev sahibi başlatır.") : `
     <div class="actions">
       <button class="btn wide" data-act="newTour">Yeni turnuva</button>
       <button class="btn ghost wide" data-act="menu">Ana menüye dön</button>
-    </div>`}`;
+    </div>`;
 }
 
 function render(top) {
-  let f = { home: rHome, hostSetup: rHostSetup, lobby: rLobby, join: rJoin, names: rNames, menu: rMenu, custom: rCustom,
-            auction: rAuction, reveal: rReveal, final: rFinal }[S.screen];
-  if (S.online && S.role === "guest" && ["names", "menu", "custom"].includes(S.screen)) f = rWait;
-  app.innerHTML = (S.online && !S.connected ? rBanner() : "") + f();
+  const f = { hub: rHub, nNames: rNNames, nSecret: rNSecret, nPlay: rNPlay, nEnd: rNEnd, names: rNames, menu: rMenu, custom: rCustom, auction: rAuction, reveal: rReveal, final: rFinal }[S.screen];
+  app.innerHTML = f();
   if (top) window.scrollTo(0, 0);
-  if (S.online && S.role === "host") broadcast();
 }
 function go(screen) { S.screen = screen; render(true); }
 
@@ -1174,294 +1181,56 @@ function saveDraft() {
   return true;
 }
 
-/* ---------- Çevrimiçi oda: telefondan telefona (WebRTC). Kendi sunucun yok ---------- */
-/* Eşleşme için sadece PeerJS'in ücretsiz herkese açık aracısı kullanılır. Oyun verisi doğrudan telefonlar arasında akar.
-   Ev sahibi oyunu yönetir (hakem), misafir sadece hamlesini gönderir ve ekranı ev sahibinden alır. */
-const PEER_PREFIX = "acikartirma-duellosu-";
-const CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-const CID = (() => {
-  try { let c = sessionStorage.getItem("dd_cid"); if (!c) { c = Math.random().toString(36).slice(2, 12); sessionStorage.setItem("dd_cid", c); } return c; }
-  catch (e) { return Math.random().toString(36).slice(2, 12); }
-})();
-const NET = { peer: null, conn: null, hb: null, lastSeen: 0, guestCid: null, joinName: "", retry: 0, retryT: null };
-const GAME_ACTS = new Set(["bid", "pass", "decide", "next", "scope", "peekClose", "reveal", "revealAll"]);
-const GUEST_LOCAL = new Set(["askExit", "stay", "toggleSound", "leaveRoom", "rejoin"]);
-
-function peerCtor() { return window.Peer || (window.peerjs && window.peerjs.Peer) || null; }
-function loadPeerJS() {
-  if (peerCtor()) { window.Peer = peerCtor(); return Promise.resolve(); }
-  const srcs = [
-    "https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js",
-    "https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js",
-    "https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js",
-    "https://unpkg.com/peerjs@1.4.7/dist/peerjs.min.js",
-    "https://cdn.jsdelivr.net/npm/peerjs@1.4.7/dist/peerjs.min.js"
-  ];
-  return new Promise((res, rej) => {
-    let i = 0;
-    const next = () => {
-      if (i >= srcs.length) return rej(new Error("peerjs"));
-      const s = document.createElement("script");
-      s.src = srcs[i++];
-      s.onload = () => { if (peerCtor()) { window.Peer = peerCtor(); res(); } else { s.remove(); next(); } };
-      s.onerror = () => { s.remove(); next(); };
-      document.head.appendChild(s);
-    };
-    next();
-  });
-}
-function newCode() {
-  let s = "";
-  for (let i = 0; i < 5; i++) s += CODE_CHARS[Math.floor(Math.random() * CODE_CHARS.length)];
-  return s;
-}
-function netSend(o) { try { if (NET.conn && NET.conn.open) NET.conn.send(o); } catch (e) { /* bağlantı yoksa sessizce geç */ } }
-function netShutdown(bye) {
-  clearInterval(NET.hb); NET.hb = null;
-  clearTimeout(NET.retryT); NET.retryT = null;
-  const conn = NET.conn, peer = NET.peer;
-  NET.conn = null; NET.peer = null; NET.guestCid = null;
-  if (bye && conn) { try { conn.send({ k: "bye" }); } catch (e) { /* yok say */ } }
-  setTimeout(() => {
-    try { if (conn) conn.close(); } catch (e) { /* yok say */ }
-    try { if (peer) peer.destroy(); } catch (e) { /* yok say */ }
-  }, bye ? 300 : 0);
-}
-function resetOnline(notice) {
-  S.online = false; S.role = null; S.me = 0; S.connected = false; S.guestIn = false;
-  S.tour = null; S.peek = null; S.confirmExit = false; S.revealToken += 1;
-  S.net = { code: "", msg: "", err: "", notice: notice || "", copied: false };
-  go("home");
-}
-function leaveRoom() { netShutdown(true); resetOnline(""); }
-
-function startHeartbeat() {
-  clearInterval(NET.hb);
-  NET.lastSeen = Date.now();
-  NET.hb = setInterval(() => {
-    netSend({ k: "ping" });
-    if (S.online && S.connected && Date.now() - NET.lastSeen > 15000) linkDown();
-  }, 4000);
-}
-function gotMsg() {
-  NET.lastSeen = Date.now();
-  if (S.online && !S.connected) { S.connected = true; render(false); }
-}
-function linkDown() {
-  if (!S.online || !S.connected) return;
-  S.connected = false;
-  render(false);
-  scheduleRetry();
-}
-function scheduleRetry() {
-  if (S.role !== "guest" || NET.retryT || NET.retry >= 3) return;
-  NET.retry += 1;
-  NET.retryT = setTimeout(() => {
-    NET.retryT = null;
-    if (S.online && !S.connected && S.role === "guest" && !S.net.msg) joinRoom(S.net.code, NET.joinName, true);
-  }, 2500);
-}
-
-/* ---- Ev sahibi ---- */
-async function hostCreate() {
-  S.names[0] = (S.names[0] || "").trim().slice(0, 18) || "Takım 1";
-  S.net = { code: "", msg: "Oda hazırlanıyor", err: "", notice: "", copied: false };
-  S.role = "host"; S.guestIn = false; S.online = false; S.connected = false;
-  go("lobby");
-  try { await loadPeerJS(); }
-  catch (e) { S.net.msg = ""; S.net.err = "Bağlantı kütüphanesi yüklenemedi. İnternetini kontrol edip tekrar dene."; render(false); return; }
-  openHostPeer(0);
-}
-function openHostPeer(tries) {
-  netShutdown(false);
-  const code = newCode();
-  const peer = new window.Peer(PEER_PREFIX + code, { debug: 1 });
-  NET.peer = peer;
-  peer.on("open", () => {
-    if (NET.peer !== peer) return;
-    S.net.code = code; S.net.msg = "Rakip bekleniyor"; S.net.err = "";
-    if (S.screen === "lobby") render(false);
-  });
-  peer.on("connection", onHostConn);
-  peer.on("disconnected", () => {
-    setTimeout(() => { try { if (NET.peer === peer && !peer.destroyed) peer.reconnect(); } catch (e) { /* yok say */ } }, 1500);
-  });
-  peer.on("error", err => {
-    if (NET.peer !== peer) return;
-    if (err.type === "unavailable-id" && tries < 4) { openHostPeer(tries + 1); return; }
-    if (S.online) return;
-    S.net.msg = "";
-    S.net.err = err.type === "network" || err.type === "server-error" || err.type === "socket-error" || err.type === "socket-closed"
-      ? "Eşleştirme servisine ulaşılamıyor. İnternetini kontrol edip odayı kapatıp yeniden kur."
-      : "Oda kurulamadı (" + err.type + "). Odayı kapatıp yeniden dene.";
-    render(false);
-  });
-}
-function onHostConn(c) {
-  c.on("data", d => onHostData(c, d));
-  c.on("close", () => { if (NET.conn === c) linkDown(); });
-  c.on("error", () => { if (NET.conn === c) linkDown(); });
-}
-function onHostData(c, d) {
-  if (!d || typeof d !== "object") return;
-  if (d.k === "hello") {
-    const alive = NET.conn && NET.conn !== c && NET.conn.open && S.connected;
-    if (alive && d.cid !== NET.guestCid) {
-      try { c.send({ k: "full" }); } catch (e) { /* yok say */ }
-      setTimeout(() => { try { c.close(); } catch (e) { /* yok say */ } }, 300);
-      return;
-    }
-    const resume = S.guestIn && d.cid === NET.guestCid;
-    if (NET.conn && NET.conn !== c) { const old = NET.conn; NET.conn = null; try { old.close(); } catch (e) { /* yok say */ } }
-    NET.conn = c; NET.guestCid = d.cid;
-    if (!resume) {
-      let nm = String(d.name || "").trim().slice(0, 18) || "Takım 2";
-      if (nm.toLowerCase() === S.names[0].toLowerCase()) nm += " 2";
-      S.names[1] = nm;
-    }
-    S.guestIn = true; S.online = true; S.me = 0; S.role = "host"; S.connected = true; S.net.notice = "";
-    startHeartbeat();
-    if (S.screen === "lobby") go("menu"); else render(false);
-    return;
-  }
-  if (c !== NET.conn) return;
-  gotMsg();
-  if (d.k === "act" && d.m && GAME_ACTS.has(d.m.a) && S.connected) act(d.m, 1);
-  else if (d.k === "bye") guestLeft();
-}
-function guestLeft() {
-  const old = NET.conn; NET.conn = null; NET.guestCid = null;
-  clearInterval(NET.hb); NET.hb = null;
-  try { if (old) old.close(); } catch (e) { /* yok say */ }
-  S.guestIn = false; S.online = false; S.connected = false;
-  S.tour = null; S.peek = null; S.confirmExit = false; S.revealToken += 1;
-  S.names[1] = "";
-  S.net.msg = "Rakip bekleniyor"; S.net.notice = "Rakip odadan ayrıldı. Aynı kodla yeni biri katılabilir.";
-  go("lobby");
-}
-function snapshotFor(team) {
-  const maskScores = x => x.scores.map((v, ci) => (S.screen === "reveal" && ci < S.step ? v : null));
-  return {
-    screen: S.screen, names: S.names, game: S.game, tour: S.tour,
-    cat: S.cat ? { id: S.cat.id, name: S.cat.name, short: S.cat.short, crit: S.cat.crit } : null,
-    items: S.items.map((x, i) => (i <= S.idx || (i === S.idx + 1 && S.peek && S.peek.team === team) ? { name: x.name } : { name: "?" })),
-    idx: S.idx, budget: S.budget,
-    won: S.won.map(w => w.map(x => ({ name: x.name, price: x.price, scores: maskScores(x) }))),
-    phase: S.phase, amount: S.amount, leader: S.leader, acting: S.acting, decider: S.decider, sale: S.sale,
-    step: S.step, scopeLeft: S.scopeLeft, peek: S.peek, verdict: S.verdict
-  };
-}
-function broadcast() { if (S.connected) netSend({ k: "state", s: snapshotFor(1) }); }
-function inviteUrl() {
-  if (!/^https?:$/.test(location.protocol)) return "";
-  try { const u = new URL(location.href); u.search = "?oda=" + S.net.code; u.hash = ""; return u.toString(); } catch (e) { return ""; }
-}
-function shareCode() {
-  const code = S.net.code, url = inviteUrl();
-  const text = "Açık Artırma Düellosu'na gel! Oda kodu: " + code;
-  const done = () => { S.net.copied = true; render(false); setTimeout(() => { S.net.copied = false; if (S.screen === "lobby") render(false); }, 2000); };
-  if (navigator.share) { navigator.share(url ? { title: "Açık Artırma Düellosu", text: text, url: url } : { text: text }).catch(() => {}); return; }
-  try { navigator.clipboard.writeText(url ? text + "\n" + url : text).then(done, () => { S.net.err = "Kopyalanamadı. Kodu elle yaz: " + code; render(false); }); }
-  catch (e) { S.net.err = "Kopyalanamadı. Kodu elle yaz: " + code; render(false); }
-}
-
-/* ---- Misafir ---- */
-function joinGo() {
-  const code = S.jc.trim().toUpperCase();
-  if (code.length !== 5) { S.net.err = "Oda kodu 5 karakterli olmalı."; render(false); return; }
-  const name = S.jn.trim().slice(0, 18) || "Takım 2";
-  S.jn = name; S.net.code = code; S.net.notice = "";
-  joinRoom(code, name, false);
-}
-function joinFail(msg) {
-  if (S.online) {
-    S.net.msg = ""; S.net.err = msg; render(false); scheduleRetry();
-  } else {
-    netShutdown(false);
-    S.role = null; S.net.msg = ""; S.net.err = msg; render(false);
-  }
-}
-async function joinRoom(code, name, resume) {
-  NET.joinName = name;
-  S.role = "guest";
-  S.net.code = code; S.net.err = ""; S.net.msg = resume ? "Yeniden bağlanılıyor" : "Bağlanılıyor";
-  render(false);
-  try { await loadPeerJS(); }
-  catch (e) { joinFail("Bağlantı kütüphanesi yüklenemedi. İnternetini kontrol et."); return; }
-  netShutdown(false);
-  const peer = new window.Peer({ debug: 1 });
-  NET.peer = peer;
-  let opened = false;
-  const timer = setTimeout(() => {
-    if (!opened && NET.peer === peer) joinFail("Bağlantı zaman aşımına uğradı. Kod doğru mu, ev sahibi odada mı?");
-  }, 20000);
-  peer.on("open", () => {
-    if (NET.peer !== peer) return;
-    const c = peer.connect(PEER_PREFIX + code, { reliable: true, serialization: "json" });
-    NET.conn = c;
-    c.on("open", () => {
-      if (NET.conn !== c) return;
-      opened = true; clearTimeout(timer);
-      c.send({ k: "hello", name: name, cid: CID });
-      startHeartbeat();
-    });
-    c.on("data", d => onGuestData(c, d));
-    c.on("close", () => {
-      if (NET.conn !== c) return;
-      if (S.online) linkDown();
-      else if (!opened) { clearTimeout(timer); joinFail("Bağlantı kurulamadı. Kodu kontrol et."); }
-      else { joinFail("Bağlantı koptu. Tekrar dene."); }
-    });
-    c.on("error", () => { if (NET.conn === c && S.online) linkDown(); });
-  });
-  peer.on("error", err => {
-    if (NET.peer !== peer) return;
-    if (S.online && S.connected) return;
-    clearTimeout(timer);
-    joinFail(err.type === "peer-unavailable" ? "Bu kodla bir oda bulunamadı. Kodu kontrol et."
-      : err.type === "network" || err.type === "server-error" || err.type === "socket-error" || err.type === "socket-closed"
-        ? "Eşleştirme servisine ulaşılamıyor. İnternetini kontrol et."
-        : "Bağlantı kurulamadı (" + err.type + ").");
-  });
-}
-function onGuestData(c, d) {
-  if (c !== NET.conn || !d || typeof d !== "object") return;
-  if (d.k === "full") { joinFail("Bu oda dolu. Başka bir oda kodu dene."); return; }
-  if (d.k === "bye") { netShutdown(false); resetOnline("Ev sahibi odayı kapattı."); return; }
-  gotMsg();
-  if (d.k === "state" && d.s) applyState(d.s);
-  else if (d.k === "sfx") { if (S.cfg.sound && SFX[d.n]) SFX[d.n](); }
-}
-function applyState(s) {
-  const prev = { screen: S.screen, idx: S.idx, step: S.step, verdict: S.verdict };
-  const keepExit = S.confirmExit && prev.screen === s.screen;
-  Object.assign(S, s);
-  S.online = true; S.role = "guest"; S.me = 1; S.connected = true; S.confirmExit = keepExit;
-  S.net.msg = ""; S.net.err = ""; NET.retry = 0;
-  const n = S.cat ? S.cat.crit.length : 0;
-  render(prev.screen !== S.screen || (S.screen === "auction" && prev.idx !== S.idx));
-  if (S.screen === "reveal" && n && ((prev.step < n && S.step >= n) || (!prev.verdict && S.verdict))) scrollToVerdict();
-}
-document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState !== "visible" || !S.online) return;
-  NET.lastSeen = Date.now();
-  if (S.role === "guest" && !S.connected && !S.net.msg) joinRoom(S.net.code, NET.joinName, true);
-});
-
 /* ---------- Eylemler ---------- */
-/* who: tek telefonda null. Çevrimiçi iken hamleyi yapan takım (0 ev sahibi, 1 misafir). */
-function act(m, who) {
-  const a = m.a, v = m.v, on = who !== null;
-  if (a === "goHome") { S.net.err = ""; S.net.notice = ""; go("home"); }
-  else if (a === "goLocal") { go("names"); }
-  else if (a === "goHost") { S.net.err = ""; go("hostSetup"); }
-  else if (a === "goJoin") { S.net.err = ""; S.net.msg = ""; go("join"); }
-  else if (a === "hostCreate") { hostCreate(); }
-  else if (a === "joinGo") { joinGo(); }
-  else if (a === "cancelJoin") { netShutdown(false); S.role = null; S.net.msg = ""; S.net.err = ""; render(false); }
-  else if (a === "shareCode") { shareCode(); }
-  else if (a === "leaveRoom") { leaveRoom(); }
-  else if (a === "rejoin") { if (S.role === "guest" && !S.net.msg) { NET.retry = 0; joinRoom(S.net.code, NET.joinName, true); } }
+function newN(first, round) {
+  return { secrets: ["", ""], known: [[false, false, false, false], [false, false, false, false]], guesses: [[], []],
+           who: 0, first: first, turn: first, round: round, solved: [false, false], winner: null, over: false };
+}
+function focusId(id) { const el = document.getElementById(id); if (el) el.focus(); }
+function act(m) {
+  const a = m.a, v = m.v;
+  if (a === "goHub") { S.tour = null; S.confirmExit = false; S.revealToken += 1; go("hub"); }
+  else if (a === "goAuction") { go("names"); }
+  else if (a === "goNumber") { go("nNames"); }
+  else if (a === "nStart") {
+    S.names = S.names.map((n, i) => n.trim() || "Takım " + (i + 1));
+    if (S.names[0].toLowerCase() === S.names[1].toLowerCase()) S.names[1] += " 2";
+    S.n = newN(0, 1); S.nDraft = { a: "", b: "", g: "" }; S.nErr = ""; S.confirmExit = false;
+    go("nSecret"); focusId("ns");
+  }
+  else if (a === "nAgain") {
+    S.n = newN(1 - S.n.first, S.n.round + 1); S.nDraft = { a: "", b: "", g: "" }; S.nErr = "";
+    go("nSecret"); focusId("ns");
+  }
+  else if (a === "nSecret") {
+    const N = S.n, d = S.nDraft;
+    if (!/^[1-9]\d{3}$/.test(d.a)) { S.nErr = "Sayı 1000 ile 9999 arasında, 4 basamaklı olmalı."; render(false); focusId("ns"); return; }
+    if (d.a !== d.b) { S.nErr = "Yazdığın iki sayı aynı değil. Tekrar yaz."; render(false); focusId("nc"); return; }
+    N.secrets[N.who] = d.a; S.nDraft = { a: "", b: "", g: "" }; S.nErr = "";
+    if (N.who === 0) { N.who = 1; render(true); focusId("ns"); }
+    else { N.who = -1; go("nPlay"); focusId("ng"); }
+  }
+  else if (a === "nGuess") {
+    const N = S.n; if (!N || N.over) return;
+    const t = N.turn, opp = 1 - t, g = S.nDraft.g;
+    if (!/^[1-9]\d{3}$/.test(g)) { S.nErr = "Tahmin 1000 ile 9999 arasında, 4 basamaklı olmalı."; render(false); focusId("ng"); return; }
+    if (N.guesses[t].some(x => x.v === g)) { S.nErr = "Bu sayıyı zaten denedin. Başka bir sayı yaz."; render(false); focusId("ng"); return; }
+    const sec = N.secrets[opp];
+    const hit = [...g].map((ch, i) => ch === sec[i]);
+    N.guesses[t].push({ v: g, hit });
+    hit.forEach((h, i) => { if (h) N.known[t][i] = true; });
+    N.solved[t] = N.known[t].every(Boolean);
+    S.nDraft.g = ""; S.nErr = "";
+    const second = 1 - N.first;
+    if (t === second) {
+      if (N.solved[0] || N.solved[1]) {
+        N.over = true; N.winner = N.solved[0] && N.solved[1] ? -1 : (N.solved[0] ? 0 : 1);
+        go("nEnd"); sfx(fanfare); return;
+      }
+      N.turn = N.first;
+    } else { N.turn = second; }
+    render(false); focusId("ng");
+  }
   else if (a === "toMenu") {
     S.names = S.names.map((n, i) => n.trim() || "Takım " + (i + 1));
     if (S.names[0].toLowerCase() === S.names[1].toLowerCase()) S.names[1] += " 2";
@@ -1479,16 +1248,16 @@ function act(m, who) {
   else if (a === "stay") { S.confirmExit = false; render(false); }
   else if (a === "again") { startAuction(S.cat.id); }
   else if (a === "bid") {
-    if (S.screen !== "auction" || S.phase !== "bidding" || (on && S.acting !== who) || m.amt !== S.amount) return;
+    if (S.screen !== "auction" || S.phase !== "bidding" || m.amt !== S.amount) return;
     if (![1, 2, 5].includes(m.n) || S.amount + m.n > maxBid(S.acting)) return;
-    if (!on) S.peek = null;
+    S.peek = null;
     S.amount += m.n; S.leader = S.acting; S.acting = 1 - S.acting; render(false);
   } else if (a === "pass") {
-    if (S.screen !== "auction" || S.phase !== "bidding" || (on && S.acting !== who) || m.amt !== S.amount) return;
-    if (!on) S.peek = null;
+    if (S.screen !== "auction" || S.phase !== "bidding" || m.amt !== S.amount) return;
+    S.peek = null;
     sell(1 - S.acting, S.amount, false); render(false);
   } else if (a === "decide") {
-    if (S.screen !== "auction" || S.phase !== "decide" || (on && S.decider !== who)) return;
+    if (S.screen !== "auction" || S.phase !== "decide") return;
     const d = S.decider;
     sell(v === "self" ? d : 1 - d, 0, false); render(false);
   } else if (a === "next") {
@@ -1498,13 +1267,12 @@ function act(m, who) {
   else if (a === "scope") {
     const t = m.t;
     if (S.screen !== "auction" || !S.game.scope || !S.scopeLeft[t] || S.phase !== "bidding" || S.idx + 1 >= S.items.length || S.peek) return;
-    if (on && t !== who) return;
-    S.scopeLeft[t] = false; S.peek = { team: t, shown: on }; render(false);
+    S.scopeLeft[t] = false; S.peek = { team: t, shown: false }; render(false);
   }
   else if (a === "peekShow") { if (S.peek) { S.peek.shown = true; render(false); } }
   else if (a === "peekCancel") { if (S.peek) { S.scopeLeft[S.peek.team] = true; S.peek = null; render(false); } }
   else if (a === "peekClose") {
-    if (!S.peek || (on && S.peek.team !== who)) return;
+    if (!S.peek) return;
     S.peek = null; render(false);
   }
   else if (a === "reveal") {
@@ -1535,21 +1303,22 @@ document.addEventListener("click", e => {
   const b = e.target.closest("[data-act]");
   if (!b || b.disabled) return;
   const d = b.dataset;
-  const m = { a: d.act, v: d.v, n: d.n === undefined ? undefined : Number(d.n), t: d.t === undefined ? undefined : Number(d.t),
-              id: d.id, amt: S.amount, idx: S.idx, step: S.step };
-  if (S.online) {
-    if (GAME_ACTS.has(m.a)) {
-      if (!S.connected) return;
-      if (S.role === "guest") { netSend({ k: "act", m: m }); return; }
-    } else if (S.role === "guest" && !GUEST_LOCAL.has(m.a)) return;
-  }
-  act(m, S.online ? S.me : null);
+  act({ a: d.act, v: d.v, n: d.n === undefined ? undefined : Number(d.n), t: d.t === undefined ? undefined : Number(d.t),
+        id: d.id, amt: S.amount, idx: S.idx, step: S.step });
+});
+document.addEventListener("keydown", e => {
+  if (e.key !== "Enter") return;
+  const id = e.target.id;
+  if (id === "ng") act({ a: "nGuess" });
+  else if (id === "nc") act({ a: "nSecret" });
+  else if (id === "ns") focusId("nc");
 });
 document.addEventListener("input", e => {
   const id = e.target.id;
-  if (id === "hn") S.names[0] = e.target.value;
-  else if (id === "jc") { const c = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ""); e.target.value = c; S.jc = c; }
-  else if (id === "jn") S.jn = e.target.value;
+  if (id === "ns" || id === "nc" || id === "ng") {
+    const c = e.target.value.replace(/\D/g, "").slice(0, 4);
+    e.target.value = c; S.nDraft[id === "ns" ? "a" : id === "nc" ? "b" : "g"] = c;
+  }
   else if (id === "n0") S.names[0] = e.target.value;
   else if (id === "n1") S.names[1] = e.target.value;
   else if (id === "cn") S.draft.name = e.target.value;
@@ -1559,14 +1328,7 @@ document.addEventListener("input", e => {
   else if (id === "ci") S.draft.items = e.target.value;
 });
 
-(function boot() {
-  try {
-    const q = new URLSearchParams(location.search).get("oda");
-    const c = q ? q.toUpperCase().replace(/[^A-Z0-9]/g, "") : "";
-    if (c.length === 5) { S.jc = c; S.screen = "join"; }
-  } catch (e) { /* adres okunamazsa ana ekran */ }
-  render(false);
-})();
+render(false);
 </script>
 </body>
 </html>
